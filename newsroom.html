@@ -570,12 +570,12 @@
     <div class="sidebar-section">
       <h3>Search Lanes</h3>
       <div id="source-tags">
-        <span class="source-tag active" data-lane="science" data-days="60" data-source="Stress &amp; Attention" data-query="stress reactivity rumination attention capture overload study">Stress &amp; Attention</span>
-        <span class="source-tag active" data-lane="science" data-days="60" data-source="Stillness &amp; Meditation" data-query="meditation restful alertness stillness mind wandering study">Stillness &amp; Meditation</span>
-        <span class="source-tag active" data-lane="science" data-days="60" data-source="Awareness in Daily Life" data-query="sustained awareness everyday life decentering equanimity study">Awareness in Daily Life</span>
-        <span class="source-tag active" data-lane="science" data-days="60" data-source="Grief &amp; Emotion" data-query="grief emotion regulation compassion resilience study">Grief &amp; Emotion</span>
-        <span class="source-tag active" data-lane="science" data-days="60" data-source="Practice Over Time" data-query="long-term meditation trait change baseline wellbeing study">Practice Over Time</span>
-        <span class="source-tag active" data-lane="science" data-days="60" data-source="Perception &amp; Choice" data-query="predictive processing expectation shapes perception decision study">Perception &amp; Choice</span>
+        <span class="source-tag active" data-lane="science" data-days="180" data-source="Stress &amp; Attention" data-query="stress reactivity rumination attention capture overload study">Stress &amp; Attention</span>
+        <span class="source-tag active" data-lane="science" data-days="180" data-source="Stillness &amp; Meditation" data-query="meditation restful alertness stillness mind wandering study">Stillness &amp; Meditation</span>
+        <span class="source-tag active" data-lane="science" data-days="180" data-source="Awareness in Daily Life" data-query="sustained awareness everyday life decentering equanimity study">Awareness in Daily Life</span>
+        <span class="source-tag active" data-lane="science" data-days="180" data-source="Grief &amp; Emotion" data-query="grief emotion regulation compassion resilience study">Grief &amp; Emotion</span>
+        <span class="source-tag active" data-lane="science" data-days="180" data-source="Practice Over Time" data-query="long-term meditation trait change baseline wellbeing study">Practice Over Time</span>
+        <span class="source-tag active" data-lane="science" data-days="180" data-source="Perception &amp; Choice" data-query="predictive processing expectation shapes perception decision study">Perception &amp; Choice</span>
         <span class="source-tag active" data-lane="pulse" data-days="14" data-source="Burnout &amp; Load" data-query="women burnout mental load caregiving work">Pulse · Burnout &amp; Load</span>
         <span class="source-tag active" data-lane="pulse" data-days="14" data-source="AI &amp; Self-Worth" data-query="AI jobs identity self-worth anxiety workers">Pulse · AI &amp; Self-Worth</span>
         <span class="source-tag active" data-lane="pulse" data-days="14" data-source="Holding It Together" data-query="high-functioning anxiety exhaustion women midlife">Pulse · Holding It Together</span>
@@ -878,7 +878,9 @@ async function runNewsroom() {
             search_depth: 'advanced',
             include_answer: false,
             use_cache: false,
-            days: src.days,
+            topic: src.lane === 'pulse' ? 'news' : 'general',
+            start_date: new Date(Date.now() - src.days * 864e5).toISOString().slice(0, 10),
+            include_published_date: true,
             include_domains: src.lane === 'pulse' ? PULSE_DOMAINS : SCIENCE_DOMAINS
           })
         }).then(r => r.json())
@@ -906,12 +908,26 @@ async function runNewsroom() {
         }
       }
     }
-    // Drop only results with an explicit date before 2020 — keep undated ones
-    // (many peer-reviewed sources don't expose published_date in Tavily metadata)
-    rawStories = rawStories.filter(s => {
-      if (!s.date) return true; // keep if no date — let Agent 2 quality-filter it
-      const year = parseInt(s.date.slice(0, 4));
-      return year >= 2020;
+    // RECENCY GATE. Science: last 6 months. Pulse: last 30 days.
+    // Tavily often has no date for journal pages, so also look for a date in the text
+    // (PubMed teasers include "2014-12-15"; news URLs include /2026/10/29/).
+    const LANE_WINDOW_DAYS = { science: 183, pulse: 30 };
+    const inferDate = st => {
+      if (st.date) return st.date.slice(0, 10);
+      const hay = `${st.url} ${st.headline} ${st.teaser}`;
+      const full = hay.match(/\b(20\d{2})[-\/.](0[1-9]|1[0-2])(?:[-\/.](0[1-9]|[12]\d|3[01]))?\b/);
+      if (full) return full[1] + '-' + full[2] + (full[3] ? '-' + full[3] : '');
+      const yr = hay.match(/\b(19|20)\d{2}\b/);
+      return yr ? yr[0] : '';
+    };
+    rawStories = rawStories.filter(st => {
+      const d = inferDate(st);
+      const cutoff = new Date(Date.now() - (LANE_WINDOW_DAYS[st.lane] || 183) * 864e5);
+      if (!d) { st.undated = true; return true; } // Agent 2 must confirm the date from the text or drop it
+      st.date = d;
+      if (d.length === 4) return parseInt(d, 10) >= cutoff.getFullYear();
+      const when = new Date(d.length === 7 ? d + '-28' : d);
+      return !isNaN(when) && when >= cutoff;
     });
     if (!rawStories.length) throw new Error('No results returned. Check your Tavily key.');
   } catch(e) {
@@ -959,9 +975,11 @@ Filter criteria: ${filters.map((f,i) => `${i+1}. ${f}`).join('\n')}
 
 SOURCE QUALITY. Every story arrives with a "lane" field: "science" or "pulse." Apply the gate for its lane.
 
-SCIENCE LANE: Pass only (a) peer-reviewed journals: Nature, Science, PNAS, Frontiers, PLOS, Cell, APA journals, Springer, Wiley, Elsevier/ScienceDirect, PubMed-indexed sources, Sage, Taylor & Francis, or (b) science journalism that cites primary research: Scientific American, The Atlantic, Aeon, Nautilus, Psyche, New Scientist, Science News, Quanta Magazine, Noema, Big Think. Reject personal blogs, LinkedIn articles, think pieces without a cited study, aggregators, press releases without a linked study, and unknown PDFs. Prefer 2020 to present. Flag older work with "older_source": true.
+SCIENCE LANE: Pass only (a) peer-reviewed journals: Nature, Science, PNAS, Frontiers, PLOS, Cell, APA journals, Springer, Wiley, Elsevier/ScienceDirect, PubMed-indexed sources, Sage, Taylor & Francis, or (b) science journalism that cites primary research: Scientific American, The Atlantic, Aeon, Nautilus, Psyche, New Scientist, Science News, Quanta Magazine, Noema, Big Think. Reject personal blogs, LinkedIn articles, think pieces without a cited study, aggregators, press releases without a linked study, and unknown PDFs. Science stories must be published within the last 6 months.
 
 PULSE LANE: Pass only reporting, data, or analysis from: The Atlantic, The New York Times, The Guardian, The Washington Post, NPR, AP, Time, Vox, Harvard Business Review, Fast Company, Fortune, Axios, The Cut, Pew Research Center, Gallup. Reject opinion pieces built on a single anecdote, listicles, advice columns, celebrity coverage, and anything older than 30 days. Pulse stories must show what women are living through right now: workload, exhaustion, caregiving, identity, or AI and self-worth.
+
+RECENCY (strict). Today is ${new Date().toISOString().slice(0, 10)}. Each story carries a "date" or "undated": true. Set "date" to the publication date you can confirm from the story itself (YYYY-MM-DD, or YYYY-MM). If the text shows an older publication date, or you cannot confirm the date falls inside its lane's window, the story fails. A review, commentary, or news piece about an older study counts only if the piece itself is current and the finding is new; never present an old study as new.
 
 A story that fails its gate gets relevance_score 1 and is left out.
 
