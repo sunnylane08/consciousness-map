@@ -4,26 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Consciousness Newsroom</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=Inter:wght@300;400;500&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  /* ── DEEP FIELD — Design System ── */
+  /* ── SUNNY LANE — Design System (matches sunnymlane.com) ── */
   :root {
-    --bg: #090d14;
-    --surface: #121820;
-    --surface-alt: #0e1520;
-    --surface-raised: #161f2c;
-    --text: #e8ecf0;
-    --text-sub: #8ca8c0;
-    --text-muted: #3d5470;
-    --teal: #1a9c8a;
-    --teal-light: #2dd4bf;
-    --teal-dim: rgba(26, 156, 138, 0.15);
-    --amber: #c97b2e;
-    --amber-light: #e8a84e;
-    --amber-dim: rgba(201, 123, 46, 0.15);
-    --border: #1e2a38;
-    --border-bright: #2a3f58;
-    --shadow: rgba(0, 0, 0, 0.5);
+    --bg: #FBF8F4;            /* site cream */
+    --surface: #FFFFFF;
+    --surface-alt: #F5F0E9;
+    --surface-raised: #FFFFFF;
+    --text: #1F2A36;          /* navy ink */
+    --text-sub: #4A4F55;
+    --text-muted: #8A8F96;
+    --teal: #2B3D4F;          /* site navy: header + buttons */
+    --teal-light: #3E5670;
+    --teal-dim: rgba(43, 61, 79, 0.07);
+    --amber: #E0704F;         /* cover coral */
+    --amber-light: #E8896B;
+    --amber-dim: rgba(224, 112, 79, 0.10);
+    --border: #E6DFD5;
+    --border-bright: #D4CABD;
+    --shadow: rgba(43, 61, 79, 0.08);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -31,7 +31,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif;
     font-weight: 400;
     min-height: 100vh;
   }
@@ -50,11 +50,11 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse at 50% -20%, rgba(26,156,138,0.08) 0%, transparent 65%);
+    background: radial-gradient(ellipse at 50% -20%, rgba(43,61,79,0.08) 0%, transparent 65%);
     pointer-events: none;
   }
   .masthead-eyebrow {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.62rem;
     letter-spacing: 0.28em;
     color: var(--teal);
@@ -62,7 +62,7 @@
     margin-bottom: 0.75rem;
   }
   .masthead h1 {
-    font-family: 'Syne', sans-serif;
+    font-family: 'EB Garamond', Georgia, serif;
     font-size: clamp(1.8rem, 4.5vw, 3rem);
     font-weight: 700;
     letter-spacing: -0.01em;
@@ -75,7 +75,7 @@
     font-weight: 400;
   }
   .masthead-tagline {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.65rem;
     color: var(--text-muted);
     letter-spacing: 0.12em;
@@ -99,7 +99,7 @@
   }
 
   .sidebar-section h3 {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.58rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
@@ -117,7 +117,7 @@
     border: 1px solid var(--border);
     border-radius: 3px;
     padding: 0.25rem 0.5rem;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.6rem;
     color: var(--text-sub);
     margin: 0.2rem 0.2rem 0.2rem 0;
@@ -145,7 +145,7 @@
     line-height: 1.4;
     color: var(--text-sub);
     cursor: pointer;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif;
     font-weight: 400;
   }
 
@@ -157,7 +157,7 @@
     background: none;
     border: 1px solid var(--border);
     padding: 0.4rem 0.6rem;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.65rem;
     color: var(--text-sub);
     cursor: pointer;
@@ -201,7 +201,7 @@
     background: var(--surface-alt);
     border: 1px solid var(--border);
     color: var(--text);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.65rem;
     padding: 0.5rem 0.75rem;
     border-radius: 3px;
@@ -217,7 +217,7 @@
     color: var(--bg);
     border: none;
     padding: 0.6rem 1.5rem;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.7rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -229,7 +229,7 @@
   .run-btn:hover { background: var(--teal-light); }
   .run-btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .run-status {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.65rem;
     color: var(--text-muted);
     flex: 1;
@@ -252,25 +252,25 @@
   .agent-card.active {
     border-color: var(--teal);
     background: var(--surface-raised);
-    box-shadow: 0 0 16px rgba(26,156,138,0.1);
+    box-shadow: 0 0 16px rgba(43,61,79,0.1);
   }
   .agent-card.done { border-color: var(--border-bright); }
   .agent-number {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.55rem;
     color: var(--text-muted);
     margin-bottom: 0.3rem;
     letter-spacing: 0.12em;
   }
   .agent-name {
-    font-family: 'Syne', sans-serif;
+    font-family: 'EB Garamond', Georgia, serif;
     font-size: 0.95rem;
     font-weight: 600;
     margin-bottom: 0.2rem;
     color: var(--text);
   }
   .agent-desc {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.56rem;
     color: var(--text-muted);
     line-height: 1.55;
@@ -278,7 +278,7 @@
   .agent-status {
     display: inline-block;
     margin-top: 0.5rem;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.55rem;
     padding: 0.15rem 0.4rem;
     border-radius: 2px;
@@ -300,13 +300,13 @@
     padding-bottom: 0.5rem;
   }
   .results-header h2 {
-    font-family: 'Syne', sans-serif;
+    font-family: 'EB Garamond', Georgia, serif;
     font-size: 1.3rem;
     font-weight: 600;
     color: var(--text);
   }
   .results-header .count {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.6rem;
     color: var(--text-muted);
   }
@@ -332,14 +332,14 @@
     flex-wrap: wrap;
   }
   .story-source {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.58rem;
     color: var(--amber);
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
   .story-state-tag {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.58rem;
     background: var(--teal-dim);
     color: var(--teal-light);
@@ -348,12 +348,12 @@
     border-radius: 2px;
   }
   .story-relevance {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.58rem;
     color: var(--teal);
   }
   .story-title {
-    font-family: 'Syne', sans-serif;
+    font-family: 'EB Garamond', Georgia, serif;
     font-size: 1.1rem;
     font-weight: 600;
     line-height: 1.3;
@@ -365,7 +365,7 @@
     line-height: 1.75;
     color: var(--text-sub);
     margin-bottom: 1rem;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif;
     font-weight: 400;
   }
   .story-why {
@@ -373,7 +373,7 @@
     border-left: 2px solid var(--amber);
     padding: 0.6rem 0.8rem;
     font-size: 0.78rem;
-    font-family: 'DM Serif Display', serif;
+    font-family: 'EB Garamond', Georgia, serif;
     font-style: italic;
     color: var(--amber-light);
     margin-bottom: 1rem;
@@ -384,7 +384,7 @@
   /* Content drafts */
   .drafts-section { margin-top: 0.5rem; }
   .drafts-label {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.58rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -398,7 +398,7 @@
     flex-wrap: wrap;
   }
   .draft-tab {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.6rem;
     padding: 0.2rem 0.5rem;
     border: 1px solid var(--border);
@@ -420,7 +420,7 @@
     font-size: 0.82rem;
     line-height: 1.75;
     white-space: pre-wrap;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif;
     color: var(--text-sub);
     display: none;
     position: relative;
@@ -431,7 +431,7 @@
     position: absolute;
     top: 0.5rem;
     right: 0.5rem;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.55rem;
     background: var(--border);
     border: none;
@@ -471,14 +471,14 @@
     50% { opacity: 0.4; transform: scale(0.75); }
   }
   .trend-alert-label {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.6rem;
     color: var(--teal);
     letter-spacing: 0.16em;
     text-transform: uppercase;
   }
   .trend-alert-title {
-    font-family: 'Syne', sans-serif;
+    font-family: 'EB Garamond', Georgia, serif;
     font-size: 1rem;
     font-weight: 600;
     margin-bottom: 0.4rem;
@@ -492,7 +492,7 @@
     padding-top: 0.6rem;
     margin-top: 0.6rem;
     white-space: pre-wrap;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif;
   }
 
   .story-actions {
@@ -502,7 +502,7 @@
     flex-wrap: wrap;
   }
   .action-btn {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.6rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -516,7 +516,7 @@
   }
   .action-btn:hover { background: var(--teal-dim); color: var(--teal-light); border-color: var(--teal); }
   .action-btn.substack-copy { background: var(--teal-dim); color: var(--teal-light); border-color: var(--teal); }
-  .action-btn.substack-copy:hover { background: rgba(26,156,138,0.25); }
+  .action-btn.substack-copy:hover { background: rgba(43,61,79,0.25); }
 
   .empty-state {
     text-align: center;
@@ -531,7 +531,7 @@
     opacity: 0.3;
   }
   .empty-state p {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Lato', sans-serif;
     font-size: 0.65rem;
     letter-spacing: 0.06em;
   }
@@ -552,12 +552,35 @@
     .pipeline { grid-template-columns: repeat(2, 1fr); }
     .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
   }
+
+  /* ── BRAND OVERRIDES (sunnymlane.com) ── */
+  .masthead { background: var(--bg); border-bottom: 1px solid var(--border); padding: 2.5rem 1.5rem 2rem; }
+  .masthead::before { display: none; }
+  .masthead::after { content: ''; display: block; width: 160px; height: 1px; margin: 1rem auto 0; background: var(--amber); opacity: 0.7; }
+  .masthead-eyebrow { color: var(--text-muted); font-weight: 700; font-size: 0.62rem; letter-spacing: 0.3em; }
+  .masthead h1 { font-family: 'EB Garamond', Georgia, serif; font-weight: 400; color: var(--teal); font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: 0; }
+  .masthead h1 em { font-style: italic; color: var(--amber); font-weight: 400; }
+  .masthead-tagline { color: var(--text-muted); letter-spacing: 0.22em; text-transform: uppercase; font-size: 0.6rem; font-weight: 700; }
+  .sidebar { background: #FFFFFF; }
+  .sidebar-section h3 { font-weight: 700; color: var(--teal); }
+  .source-tag { border-radius: 300px; padding: 0.3rem 0.7rem; font-size: 0.66rem; }
+  .source-tag.active { background: var(--teal); color: var(--bg); border-color: var(--teal); }
+  .source-tag:hover { color: var(--teal); }
+  .source-tag.active:hover { color: var(--bg); }
+  .run-btn { border-radius: 300px; padding: 0.7rem 1.8rem; font-weight: 700; letter-spacing: 0.16em; }
+  .run-btn:hover { background: var(--amber); }
+  .api-key-input { border-radius: 300px; padding: 0.55rem 1rem; }
+  .action-btn, .copy-btn, .draft-tab { border-radius: 300px; }
+  .story-state-tag { border-radius: 300px; background: var(--amber-dim); color: var(--amber); border-color: transparent; font-weight: 700; }
+  .story-title { font-family: 'EB Garamond', Georgia, serif; font-weight: 500; color: var(--teal); }
+  .results-header h2 { font-family: 'EB Garamond', Georgia, serif; font-weight: 400; color: var(--teal); }
+  .story-card { box-shadow: 0 1px 2px var(--shadow); }
 </style>
 </head>
 <body>
 
 <header class="masthead">
-  <div class="masthead-eyebrow">Intelligence System · v1.0</div>
+  <div class="masthead-eyebrow">Competent Collapse · Five States of Consciousness in One Real Life</div>
   <h1>The Consciousness <em>Newsroom</em></h1>
   <div class="masthead-tagline">Scanning · Filtering · Drafting · In Your Voice</div>
 </header>
@@ -611,7 +634,7 @@
 
     <div class="sidebar-section">
       <h3>Trend Watch</h3>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-muted);line-height:1.6;">
+      <div style="font-family:'Lato',sans-serif;font-size:0.65rem;color:var(--text-muted);line-height:1.6;">
         Monitoring: Dario Amodei, Sam Altman, David Chalmers, Christof Koch, Deepak Chopra, Daniel Siegel
       </div>
     </div>
@@ -1314,23 +1337,23 @@ JSON array only, one object per article in order, keys "summary" and "note". No 
       <div class="trend-alert-header">
         <span class="trend-pulse"></span>
         <span class="trend-alert-label">Trending Now · Real Conversations Happening</span>
-        <button onclick="buildTrendNotebookLM()" style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;background:none;border:1px solid var(--teal);color:var(--teal);padding:0.25rem 0.65rem;cursor:pointer;border-radius:2px;flex-shrink:0;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Build Trends → NotebookLM</button>
+        <button onclick="buildTrendNotebookLM()" style="margin-left:auto;font-family:'Lato',sans-serif;font-size:0.58rem;letter-spacing:0.08em;background:none;border:1px solid var(--teal);color:var(--teal);padding:0.25rem 0.65rem;cursor:pointer;border-radius:2px;flex-shrink:0;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Build Trends → NotebookLM</button>
       </div>
       ${trendData.map((t, ti) => `
         <div style="border-top:1px solid var(--border);padding-top:0.75rem;margin-top:0.75rem;">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--teal);margin-bottom:0.3rem;">${t.source}${t.date ? `<span style="color:var(--text-muted);margin-left:0.5rem;">${t.date}</span>` : '<span style="color:var(--text-muted);margin-left:0.5rem;opacity:0.5;">date unavailable</span>'}</div>
-          <a href="${t.url}" target="_blank" rel="noopener" style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:600;color:var(--text);text-decoration:none;line-height:1.4;display:block;margin-bottom:0.4rem;">${t.title}</a>
+          <div style="font-family:'Lato',sans-serif;font-size:0.6rem;color:var(--teal);margin-bottom:0.3rem;">${t.source}${t.date ? `<span style="color:var(--text-muted);margin-left:0.5rem;">${t.date}</span>` : '<span style="color:var(--text-muted);margin-left:0.5rem;opacity:0.5;">date unavailable</span>'}</div>
+          <a href="${t.url}" target="_blank" rel="noopener" style="font-family:'EB Garamond',Georgia,serif;font-size:1rem;font-weight:600;color:var(--text);text-decoration:none;line-height:1.4;display:block;margin-bottom:0.4rem;">${t.title}</a>
           <div style="font-size:0.78rem;color:var(--text-sub);line-height:1.65;margin-bottom:0.5rem;">${t.snippet}</div>
           ${t.summary ? `<div style="font-size:0.78rem;color:var(--text-muted);line-height:1.65;margin-bottom:0.65rem;font-style:italic;">${t.summary}</div>` : ''}
           ${t.sensitive ? `
           <div style="background:rgba(180,80,60,0.08);border-left:2px solid var(--amber);padding:0.6rem 0.85rem;margin-top:0.25rem;">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:0.55rem;color:var(--amber);letter-spacing:0.1em;margin-bottom:0.3rem;">⚠ REVIEW BEFORE USING</div>
+            <div style="font-family:'Lato',sans-serif;font-size:0.55rem;color:var(--amber);letter-spacing:0.1em;margin-bottom:0.3rem;">⚠ REVIEW BEFORE USING</div>
             <div style="font-size:0.75rem;color:var(--text-sub);line-height:1.6;">This article touches on psychedelics or altered states. No draft has been auto-generated — you have strong views here that need your own framing.</div>
           </div>` : t.note ? `
           <div style="background:var(--teal-dim);border-left:2px solid var(--teal);padding:0.65rem 0.85rem;margin-top:0.25rem;border-radius:0 3px 3px 0;">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:0.55rem;color:var(--teal);letter-spacing:0.1em;margin-bottom:0.4rem;">SUBSTACK NOTE</div>
+            <div style="font-family:'Lato',sans-serif;font-size:0.55rem;color:var(--teal);letter-spacing:0.1em;margin-bottom:0.4rem;">SUBSTACK NOTE</div>
             <div id="trend-note-${ti}" style="font-size:0.82rem;color:var(--text);line-height:1.7;white-space:pre-line;">${t.note}</div>
-            <button onclick="copyTrendNote(${ti})" style="margin-top:0.5rem;font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;background:none;border:1px solid rgba(26,156,138,0.4);color:var(--teal);padding:0.2rem 0.6rem;cursor:pointer;border-radius:2px;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Copy Note</button>
+            <button onclick="copyTrendNote(${ti})" style="margin-top:0.5rem;font-family:'Lato',sans-serif;font-size:0.58rem;letter-spacing:0.08em;background:none;border:1px solid rgba(43,61,79,0.4);color:var(--teal);padding:0.2rem 0.6rem;cursor:pointer;border-radius:2px;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Copy Note</button>
           </div>` : ''}
         </div>`).join('')}`;
     section.appendChild(ta);
@@ -1338,7 +1361,7 @@ JSON array only, one object per article in order, keys "summary" and "note". No 
 
   const header = document.createElement('div');
   header.className = 'results-header';
-  header.innerHTML = `<h2>Curated Intelligence</h2><div style="display:flex;align-items:center;gap:1rem;"><span class="count">${filteredStories.length} of ${rawStories.length} stories selected</span><button onclick="compileNotebookLM()" style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;background:none;border:1px solid var(--teal);color:var(--teal);padding:0.3rem 0.75rem;cursor:pointer;border-radius:2px;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Compile All → NotebookLM</button></div>`;
+  header.innerHTML = `<h2>Curated Intelligence</h2><div style="display:flex;align-items:center;gap:1rem;"><span class="count">${filteredStories.length} of ${rawStories.length} stories selected</span><button onclick="compileNotebookLM()" style="font-family:'Lato',sans-serif;font-size:0.62rem;letter-spacing:0.08em;background:none;border:1px solid var(--teal);color:var(--teal);padding:0.3rem 0.75rem;cursor:pointer;border-radius:2px;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Compile All → NotebookLM</button></div>`;
   section.appendChild(header);
 
   storyDataCache = filteredStories;
@@ -1365,13 +1388,13 @@ JSON array only, one object per article in order, keys "summary" and "note". No 
       <div class="drafts-section" style="margin-top:0.75rem;">
         <div class="drafts-label">Alignment Analysis</div>
         <div style="display:grid;gap:0.5rem;margin-top:0.5rem;">
-          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">MODEL TYPE</span>${story.model_type || ''}</div>
-          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">FIVE-STATE ALIGNMENT</span>${story.five_state_alignment}</div>
-          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--amber);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">DIVERGES</span>${story.divergences || ''}</div>
-          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--teal-light);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">STRENGTHENS YOUR ARGUMENT</span>${story.strengthens || ''}</div>
-          ${story.challenges ? `<div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--text-muted);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">CHALLENGES</span>${story.challenges}</div>` : ''}
-          ${story.ai_implications ? `<div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--text-muted);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">AI IMPLICATIONS</span>${story.ai_implications}</div>` : ''}
-          ${story.key_question ? `<div style="font-size:0.78rem;line-height:1.6;font-style:italic;border-left:2px solid var(--teal);padding-left:0.75rem;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;font-style:normal;">KEY QUESTION</span>${story.key_question}</div>` : ''}
+          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'Lato',sans-serif;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">MODEL TYPE</span>${story.model_type || ''}</div>
+          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'Lato',sans-serif;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">FIVE-STATE ALIGNMENT</span>${story.five_state_alignment}</div>
+          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'Lato',sans-serif;font-size:0.58rem;color:var(--amber);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">DIVERGES</span>${story.divergences || ''}</div>
+          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'Lato',sans-serif;font-size:0.58rem;color:var(--teal-light);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">STRENGTHENS YOUR ARGUMENT</span>${story.strengthens || ''}</div>
+          ${story.challenges ? `<div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'Lato',sans-serif;font-size:0.58rem;color:var(--text-muted);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">CHALLENGES</span>${story.challenges}</div>` : ''}
+          ${story.ai_implications ? `<div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'Lato',sans-serif;font-size:0.58rem;color:var(--text-muted);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">AI IMPLICATIONS</span>${story.ai_implications}</div>` : ''}
+          ${story.key_question ? `<div style="font-size:0.78rem;line-height:1.6;font-style:italic;border-left:2px solid var(--teal);padding-left:0.75rem;color:var(--text-sub);"><span style="font-family:'Lato',sans-serif;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;font-style:normal;">KEY QUESTION</span>${story.key_question}</div>` : ''}
         </div>
       </div>` : '';
 
@@ -1385,9 +1408,9 @@ JSON array only, one object per article in order, keys "summary" and "note". No 
         <span class="story-source">${story.source || 'Research'}</span>
         <span class="story-state-tag">${story.state_connection || 'Consciousness'}</span>
         <span class="story-relevance">Relevance ${story.relevance_score || '—'}/10</span>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--text-muted);">${story.date || ''}</span>
+        <span style="font-family:'Lato',sans-serif;font-size:0.6rem;color:var(--text-muted);">${story.date || ''}</span>
       </div>
-      <div class="story-title">${story.headline}${story.date ? `<span style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;font-weight:400;color:var(--text-muted);margin-left:0.75rem;vertical-align:middle;">${story.date}</span>` : ''}</div>
+      <div class="story-title">${story.headline}${story.date ? `<span style="font-family:'Lato',sans-serif;font-size:0.6rem;font-weight:400;color:var(--text-muted);margin-left:0.75rem;vertical-align:middle;">${story.date}</span>` : ''}</div>
       <div class="story-summary">${story.teaser}</div>
       <div class="story-why">Core thesis: ${story.core_thesis || story.why_it_matters || ''}</div>
       ${alignmentHTML}
@@ -1451,13 +1474,13 @@ function renderRestoreBar() {
     bar.style.cssText = 'background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:0.6rem 1.5rem;display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;';
     document.querySelector('.content-area').insertBefore(bar, document.querySelector('.run-bar').nextSibling);
   }
-  bar.innerHTML = '<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.6rem;color:var(--text-muted);letter-spacing:0.12em;text-transform:uppercase;">Saved Runs</span>' +
+  bar.innerHTML = '<span style="font-family:\'Lato\',sans-serif;font-size:0.6rem;color:var(--text-muted);letter-spacing:0.12em;text-transform:uppercase;">Saved Runs</span>' +
     runs.map((r, i) => {
       const d = new Date(r.timestamp);
       const label = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
       const storyCount = (r.filteredStories || []).length;
       const hasDrafts = (r.contentDrafts || []).some(d => d && Object.keys(d).length);
-      return `<button onclick="restoreRun(${i})" style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;background:none;border:1px solid var(--border);padding:0.25rem 0.6rem;cursor:pointer;border-radius:2px;color:var(--text-sub);" onmouseover="this.style.background='var(--teal-dim)';this.style.color='var(--teal-light)';this.style.borderColor='var(--teal)'" onmouseout="this.style.background='none';this.style.color='var(--text-sub)';this.style.borderColor='var(--border)'">${label} · ${storyCount} stories${hasDrafts ? '' : ' · no drafts'}</button>`;
+      return `<button onclick="restoreRun(${i})" style="font-family:'Lato',sans-serif;font-size:0.6rem;background:none;border:1px solid var(--border);padding:0.25rem 0.6rem;cursor:pointer;border-radius:2px;color:var(--text-sub);" onmouseover="this.style.background='var(--teal-dim)';this.style.color='var(--teal-light)';this.style.borderColor='var(--teal)'" onmouseout="this.style.background='none';this.style.color='var(--text-sub)';this.style.borderColor='var(--border)'">${label} · ${storyCount} stories${hasDrafts ? '' : ' · no drafts'}</button>`;
     }).join('');
 }
 
@@ -1493,22 +1516,22 @@ function restoreRun(i) {
     const ta = document.createElement('div');
     ta.className = 'trend-alert';
     ta.innerHTML = `
-      <div class="trend-alert-header"><span class="trend-pulse"></span><span class="trend-alert-label">Trending Now · Real Conversations Happening</span><button onclick="buildTrendNotebookLM()" style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;background:none;border:1px solid var(--teal);color:var(--teal);padding:0.25rem 0.65rem;cursor:pointer;border-radius:2px;flex-shrink:0;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Build Trends → NotebookLM</button></div>
+      <div class="trend-alert-header"><span class="trend-pulse"></span><span class="trend-alert-label">Trending Now · Real Conversations Happening</span><button onclick="buildTrendNotebookLM()" style="margin-left:auto;font-family:'Lato',sans-serif;font-size:0.58rem;letter-spacing:0.08em;background:none;border:1px solid var(--teal);color:var(--teal);padding:0.25rem 0.65rem;cursor:pointer;border-radius:2px;flex-shrink:0;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Build Trends → NotebookLM</button></div>
       ${trendData.map((t, ti) => `
         <div style="border-top:1px solid var(--border);padding-top:0.75rem;margin-top:0.75rem;">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--teal);margin-bottom:0.3rem;">${t.source}${t.date ? `<span style="color:var(--text-muted);margin-left:0.5rem;">${t.date}</span>` : '<span style="color:var(--text-muted);margin-left:0.5rem;opacity:0.5;">date unavailable</span>'}</div>
-          <a href="${t.url}" target="_blank" rel="noopener" style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:600;color:var(--text);text-decoration:none;line-height:1.4;display:block;margin-bottom:0.4rem;">${t.title}</a>
+          <div style="font-family:'Lato',sans-serif;font-size:0.6rem;color:var(--teal);margin-bottom:0.3rem;">${t.source}${t.date ? `<span style="color:var(--text-muted);margin-left:0.5rem;">${t.date}</span>` : '<span style="color:var(--text-muted);margin-left:0.5rem;opacity:0.5;">date unavailable</span>'}</div>
+          <a href="${t.url}" target="_blank" rel="noopener" style="font-family:'EB Garamond',Georgia,serif;font-size:1rem;font-weight:600;color:var(--text);text-decoration:none;line-height:1.4;display:block;margin-bottom:0.4rem;">${t.title}</a>
           <div style="font-size:0.78rem;color:var(--text-sub);line-height:1.65;margin-bottom:0.5rem;">${t.snippet}</div>
           ${t.summary ? `<div style="font-size:0.78rem;color:var(--text-muted);line-height:1.65;margin-bottom:0.65rem;font-style:italic;">${t.summary}</div>` : ''}
           ${t.sensitive ? `
           <div style="background:rgba(180,80,60,0.08);border-left:2px solid var(--amber);padding:0.6rem 0.85rem;margin-top:0.25rem;">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:0.55rem;color:var(--amber);letter-spacing:0.1em;margin-bottom:0.3rem;">⚠ REVIEW BEFORE USING</div>
+            <div style="font-family:'Lato',sans-serif;font-size:0.55rem;color:var(--amber);letter-spacing:0.1em;margin-bottom:0.3rem;">⚠ REVIEW BEFORE USING</div>
             <div style="font-size:0.75rem;color:var(--text-sub);line-height:1.6;">This article touches on psychedelics or altered states. No draft has been auto-generated — you have strong views here that need your own framing.</div>
           </div>` : t.note ? `
           <div style="background:var(--teal-dim);border-left:2px solid var(--teal);padding:0.65rem 0.85rem;margin-top:0.25rem;border-radius:0 3px 3px 0;">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:0.55rem;color:var(--teal);letter-spacing:0.1em;margin-bottom:0.4rem;">SUBSTACK NOTE</div>
+            <div style="font-family:'Lato',sans-serif;font-size:0.55rem;color:var(--teal);letter-spacing:0.1em;margin-bottom:0.4rem;">SUBSTACK NOTE</div>
             <div id="trend-note-${ti}" style="font-size:0.82rem;color:var(--text);line-height:1.7;white-space:pre-line;">${t.note}</div>
-            <button onclick="copyTrendNote(${ti})" style="margin-top:0.5rem;font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;background:none;border:1px solid rgba(26,156,138,0.4);color:var(--teal);padding:0.2rem 0.6rem;cursor:pointer;border-radius:2px;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Copy Note</button>
+            <button onclick="copyTrendNote(${ti})" style="margin-top:0.5rem;font-family:'Lato',sans-serif;font-size:0.58rem;letter-spacing:0.08em;background:none;border:1px solid rgba(43,61,79,0.4);color:var(--teal);padding:0.2rem 0.6rem;cursor:pointer;border-radius:2px;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Copy Note</button>
           </div>` : ''}
         </div>`).join('')}`;
     section.appendChild(ta);
@@ -1516,7 +1539,7 @@ function restoreRun(i) {
 
   const header = document.createElement('div');
   header.className = 'results-header';
-  header.innerHTML = `<h2>Curated Intelligence</h2><div style="display:flex;align-items:center;gap:1rem;"><span class="count">${filteredStories.length} of ${rawCount} stories selected</span><button onclick="compileNotebookLM()" style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;background:none;border:1px solid var(--teal);color:var(--teal);padding:0.3rem 0.75rem;cursor:pointer;border-radius:2px;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Compile All → NotebookLM</button></div>`;
+  header.innerHTML = `<h2>Curated Intelligence</h2><div style="display:flex;align-items:center;gap:1rem;"><span class="count">${filteredStories.length} of ${rawCount} stories selected</span><button onclick="compileNotebookLM()" style="font-family:'Lato',sans-serif;font-size:0.62rem;letter-spacing:0.08em;background:none;border:1px solid var(--teal);color:var(--teal);padding:0.3rem 0.75rem;cursor:pointer;border-radius:2px;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Compile All → NotebookLM</button></div>`;
   section.appendChild(header);
 
   filteredStories.forEach((story, i) => {
@@ -1540,11 +1563,11 @@ function restoreRun(i) {
       <div class="drafts-section" style="margin-top:0.75rem;">
         <div class="drafts-label">Alignment Analysis</div>
         <div style="display:grid;gap:0.5rem;margin-top:0.5rem;">
-          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">MODEL TYPE</span>${story.model_type||''}</div>
-          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">FIVE-STATE ALIGNMENT</span>${story.five_state_alignment}</div>
-          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--amber);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">DIVERGES</span>${story.divergences||''}</div>
-          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--teal-light);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">STRENGTHENS YOUR ARGUMENT</span>${story.strengthens||''}</div>
-          ${story.key_question?`<div style="font-size:0.78rem;line-height:1.6;font-style:italic;border-left:2px solid var(--teal);padding-left:0.75rem;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;font-style:normal;">KEY QUESTION</span>${story.key_question}</div>`:''}
+          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'Lato',sans-serif;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">MODEL TYPE</span>${story.model_type||''}</div>
+          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'Lato',sans-serif;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">FIVE-STATE ALIGNMENT</span>${story.five_state_alignment}</div>
+          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'Lato',sans-serif;font-size:0.58rem;color:var(--amber);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">DIVERGES</span>${story.divergences||''}</div>
+          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'Lato',sans-serif;font-size:0.58rem;color:var(--teal-light);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">STRENGTHENS YOUR ARGUMENT</span>${story.strengthens||''}</div>
+          ${story.key_question?`<div style="font-size:0.78rem;line-height:1.6;font-style:italic;border-left:2px solid var(--teal);padding-left:0.75rem;color:var(--text-sub);"><span style="font-family:'Lato',sans-serif;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;font-style:normal;">KEY QUESTION</span>${story.key_question}</div>`:''}
         </div>
       </div>` : '';
 
@@ -1556,9 +1579,9 @@ function restoreRun(i) {
         <span class="story-source">${story.source||'Research'}</span>
         <span class="story-state-tag">${story.state_connection||'Consciousness'}</span>
         <span class="story-relevance">Relevance ${story.relevance_score||'—'}/10</span>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--text-muted);">${story.date||''}</span>
+        <span style="font-family:'Lato',sans-serif;font-size:0.6rem;color:var(--text-muted);">${story.date||''}</span>
       </div>
-      <div class="story-title">${story.headline}${story.date ? `<span style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;font-weight:400;color:var(--text-muted);margin-left:0.75rem;vertical-align:middle;">${story.date}</span>` : ''}</div>
+      <div class="story-title">${story.headline}${story.date ? `<span style="font-family:'Lato',sans-serif;font-size:0.6rem;font-weight:400;color:var(--text-muted);margin-left:0.75rem;vertical-align:middle;">${story.date}</span>` : ''}</div>
       <div class="story-summary">${story.teaser}</div>
       <div class="story-why">Core thesis: ${story.core_thesis||story.why_it_matters||''}</div>
       ${alignmentHTML}
