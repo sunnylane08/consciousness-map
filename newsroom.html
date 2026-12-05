@@ -722,8 +722,29 @@ function cleanJSON(text) {
     i++;
   }
 
-  return out.join('')
+  const cleaned = out.join('')
     .replace(/,(\s*[}\]])/g, '$1'); // trailing commas
+  return firstJSONValue(cleaned);
+}
+
+// Keep only the first complete JSON array/object; drop any prose the model adds before or after it.
+function firstJSONValue(text) {
+  const start = text.search(/[\[{]/);
+  if (start < 0) return text;
+  let depth = 0, inStr = false, esc = false;
+  for (let i = start; i < text.length; i++) {
+    const c = text[i];
+    if (inStr) {
+      if (esc) esc = false;
+      else if (c === '\\') esc = true;
+      else if (c === '"') inStr = false;
+      continue;
+    }
+    if (c === '"') inStr = true;
+    else if (c === '[' || c === '{') depth++;
+    else if (c === ']' || c === '}') { depth--; if (depth === 0) return text.slice(start, i + 1); }
+  }
+  return text.slice(start);
 }
 
 // ── Convert plain URLs to clickable links and newlines to <br> ──
