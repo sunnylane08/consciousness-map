@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Consciousness Newsroom</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=Inter:wght@300;400;500&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  /* ── DEEP FIELD — Design System ── */
+  :root {
+    --bg: #090d14;
+    --surface: #121820;
+    --surface-alt: #0e1520;
+    --surface-raised: #161f2c;
+    --text: #e8ecf0;
+    --text-sub: #8ca8c0;
+    --text-muted: #3d5470;
+    --teal: #1a9c8a;
+    --teal-light: #2dd4bf;
+    --teal-dim: rgba(26, 156, 138, 0.15);
+    --amber: #c97b2e;
+    --amber-light: #e8a84e;
+    --amber-dim: rgba(201, 123, 46, 0.15);
+    --border: #1e2a38;
+    --border-bright: #2a3f58;
+    --shadow: rgba(0, 0, 0, 0.5);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 400;
+    min-height: 100vh;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    background: var(--surface);
+    color: var(--text);
+    text-align: center;
+    padding: 2rem 1.5rem 1.5rem;
+    border-bottom: 1px solid var(--teal);
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% -20%, rgba(26,156,138,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .masthead-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.28em;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .masthead h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4.5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .masthead h1 em {
+    font-style: normal;
+    color: var(--teal-light);
+    font-weight: 400;
+  }
+  .masthead-tagline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+  }
+
+  /* ── LAYOUT ── */
+  .main-layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    min-height: calc(100vh - 130px);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .sidebar-section h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .source-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 0.25rem 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--text-sub);
+    margin: 0.2rem 0.2rem 0.2rem 0;
+    cursor: pointer;
+    transition: all 0.18s;
+    user-select: none;
+  }
+  .source-tag.active {
+    background: var(--teal-dim);
+    color: var(--teal-light);
+    border-color: var(--teal);
+  }
+  .source-tag:hover { border-color: var(--teal); color: var(--teal-light); }
+
+  .filter-question {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+    cursor: pointer;
+  }
+  .filter-question input[type=checkbox] { margin-top: 3px; accent-color: var(--teal); }
+  .filter-question label {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--text-sub);
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+  }
+
+  .platform-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    background: none;
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-sub);
+    cursor: pointer;
+    transition: all 0.18s;
+    text-align: left;
+    margin-bottom: 0.3rem;
+    border-radius: 3px;
+  }
+  .platform-btn.active, .platform-btn:hover {
+    background: var(--teal-dim);
+    color: var(--teal-light);
+    border-color: var(--teal);
+  }
+  .platform-btn .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .content-area {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  /* ── RUN BAR ── */
+  .run-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    border-radius: 4px;
+    flex-wrap: wrap;
+  }
+  .api-key-input {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 3px;
+    outline: none;
+    width: 240px;
+    letter-spacing: 0.04em;
+    transition: border-color 0.18s;
+  }
+  .api-key-input::placeholder { color: var(--text-muted); }
+  .api-key-input:focus { border-color: var(--teal); }
+  .run-btn {
+    background: var(--teal);
+    color: var(--bg);
+    border: none;
+    padding: 0.6rem 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 3px;
+    font-weight: 400;
+  }
+  .run-btn:hover { background: var(--teal-light); }
+  .run-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .run-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  /* ── AGENT PIPELINE ── */
+  .pipeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+  .agent-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.85rem;
+    position: relative;
+    transition: all 0.28s;
+    border-radius: 4px;
+  }
+  .agent-card.active {
+    border-color: var(--teal);
+    background: var(--surface-raised);
+    box-shadow: 0 0 16px rgba(26,156,138,0.1);
+  }
+  .agent-card.done { border-color: var(--border-bright); }
+  .agent-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.12em;
+  }
+  .agent-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+    color: var(--text);
+  }
+  .agent-desc {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.56rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .agent-status {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 2px;
+    background: var(--border);
+    color: var(--text-sub);
+    letter-spacing: 0.05em;
+  }
+  .agent-card.active .agent-status { background: var(--teal); color: var(--bg); }
+  .agent-card.done .agent-status { background: var(--border-bright); color: var(--teal-light); }
+
+  /* ── RESULTS ── */
+  .results-section { display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .results-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    border-bottom: 1px solid var(--teal);
+    padding-bottom: 0.5rem;
+  }
+  .results-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .results-header .count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--text-muted);
+  }
+
+  .story-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--teal);
+    padding: 1.25rem 1.5rem;
+    animation: fadeUp 0.4s ease forwards;
+    opacity: 0;
+    border-radius: 0 4px 4px 0;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .story-meta {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .story-source {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    color: var(--amber);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .story-state-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    background: var(--teal-dim);
+    color: var(--teal-light);
+    border: 1px solid var(--teal);
+    padding: 0.1rem 0.4rem;
+    border-radius: 2px;
+  }
+  .story-relevance {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    color: var(--teal);
+  }
+  .story-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .story-summary {
+    font-size: 0.83rem;
+    line-height: 1.75;
+    color: var(--text-sub);
+    margin-bottom: 1rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+  }
+  .story-why {
+    background: var(--amber-dim);
+    border-left: 2px solid var(--amber);
+    padding: 0.6rem 0.8rem;
+    font-size: 0.78rem;
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    color: var(--amber-light);
+    margin-bottom: 1rem;
+    line-height: 1.65;
+    border-radius: 0 3px 3px 0;
+  }
+
+  /* Content drafts */
+  .drafts-section { margin-top: 0.5rem; }
+  .drafts-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+  .drafts-tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .draft-tab {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--border);
+    background: none;
+    cursor: pointer;
+    color: var(--text-sub);
+    border-radius: 2px;
+    transition: all 0.15s;
+  }
+  .draft-tab.active, .draft-tab:hover {
+    background: var(--teal-dim);
+    color: var(--teal-light);
+    border-color: var(--teal);
+  }
+  .draft-content {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 0.85rem 1rem;
+    font-size: 0.82rem;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-sub);
+    display: none;
+    position: relative;
+    border-radius: 3px;
+  }
+  .draft-content.visible { display: block; }
+  .copy-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    background: var(--border);
+    border: none;
+    padding: 0.2rem 0.4rem;
+    cursor: pointer;
+    color: var(--text-sub);
+    border-radius: 2px;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { background: var(--teal); color: var(--bg); }
+
+  /* ── TREND ALERT ── */
+  .trend-alert {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--teal);
+    padding: 1rem 1.25rem;
+    animation: fadeUp 0.4s ease forwards;
+    opacity: 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .trend-alert-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .trend-pulse {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.75); }
+  }
+  .trend-alert-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--teal);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .trend-alert-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+  .trend-reply-draft {
+    font-size: 0.8rem;
+    line-height: 1.65;
+    color: var(--text-sub);
+    border-top: 1px solid var(--border);
+    padding-top: 0.6rem;
+    margin-top: 0.6rem;
+    white-space: pre-wrap;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .story-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+  .action-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.85rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.18s;
+    border: 1px solid var(--border);
+    background: none;
+    color: var(--text-sub);
+  }
+  .action-btn:hover { background: var(--teal-dim); color: var(--teal-light); border-color: var(--teal); }
+  .action-btn.substack-copy { background: var(--teal-dim); color: var(--teal-light); border-color: var(--teal); }
+  .action-btn.substack-copy:hover { background: rgba(26,156,138,0.25); }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-muted);
+    border: 1px dashed var(--border);
+    border-radius: 4px;
+  }
+  .empty-state .empty-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+    opacity: 0.3;
+  }
+  .empty-state p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+  }
+
+  .spinner {
+    display: inline-block;
+    width: 9px; height: 9px;
+    border: 1px solid var(--border-bright);
+    border-top-color: var(--teal);
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+    margin-right: 0.4rem;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 768px) {
+    .main-layout { grid-template-columns: 1fr; }
+    .pipeline { grid-template-columns: repeat(2, 1fr); }
+    .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-eyebrow">Intelligence System · v1.0</div>
+  <h1>The Consciousness <em>Newsroom</em></h1>
+  <div class="masthead-tagline">Scanning · Filtering · Drafting · In Your Voice</div>
+</header>
+
+<div class="main-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-section">
+      <h3>Search Lanes</h3>
+      <div id="source-tags">
+        <span class="source-tag active" data-lane="science" data-days="60" data-source="Stress &amp; Attention" data-query="stress reactivity rumination attention capture overload study">Stress &amp; Attention</span>
+        <span class="source-tag active" data-lane="science" data-days="60" data-source="Stillness &amp; Meditation" data-query="meditation restful alertness stillness mind wandering study">Stillness &amp; Meditation</span>
+        <span class="source-tag active" data-lane="science" data-days="60" data-source="Awareness in Daily Life" data-query="sustained awareness everyday life decentering equanimity study">Awareness in Daily Life</span>
+        <span class="source-tag active" data-lane="science" data-days="60" data-source="Grief &amp; Emotion" data-query="grief emotion regulation compassion resilience study">Grief &amp; Emotion</span>
+        <span class="source-tag active" data-lane="science" data-days="60" data-source="Practice Over Time" data-query="long-term meditation trait change baseline wellbeing study">Practice Over Time</span>
+        <span class="source-tag active" data-lane="science" data-days="60" data-source="Perception &amp; Choice" data-query="predictive processing expectation shapes perception decision study">Perception &amp; Choice</span>
+        <span class="source-tag active" data-lane="pulse" data-days="14" data-source="Burnout &amp; Load" data-query="women burnout mental load caregiving work">Pulse · Burnout &amp; Load</span>
+        <span class="source-tag active" data-lane="pulse" data-days="14" data-source="AI &amp; Self-Worth" data-query="AI jobs identity self-worth anxiety workers">Pulse · AI &amp; Self-Worth</span>
+        <span class="source-tag active" data-lane="pulse" data-days="14" data-source="Holding It Together" data-query="high-functioning anxiety exhaustion women midlife">Pulse · Holding It Together</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Filter Questions</h3>
+      <label class="filter-question">
+        <input type="checkbox" checked value="Does this earn a tag on the map: one of the five states, State and trait, or the Predictive Consequence Model?">
+        <span>Earns a tag on the map?</span>
+      </label>
+      <label class="filter-question">
+        <input type="checkbox" checked value="Would a woman holding it all together recognize her own week in this?">
+        <span>Would the reader recognize her own week?</span>
+      </label>
+      <label class="filter-question">
+        <input type="checkbox" checked value="Science lane only: does this bridge contemplative practice and modern science? (Pulse stories are exempt.)">
+        <span>Bridges contemplative practice + science?</span>
+      </label>
+      <label class="filter-question">
+        <input type="checkbox" value="Is this research strong enough to cite in the book's Bibliography?">
+        <span>Citable for the book?</span>
+      </label>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Content Platforms</h3>
+      <button class="platform-btn active" data-platform="substack"><span class="dot"></span> Substack Essay</button>
+      <button class="platform-btn active" data-platform="tiktok"><span class="dot"></span> TikTok Script</button>
+      <button class="platform-btn active" data-platform="instagram"><span class="dot"></span> Instagram Caption</button>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Trend Watch</h3>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-muted);line-height:1.6;">
+        Monitoring: Dario Amodei, Sam Altman, David Chalmers, Christof Koch, Deepak Chopra, Daniel Siegel
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="content-area">
+
+    <!-- RUN BAR -->
+    <div class="run-bar">
+      <input type="password" class="api-key-input" id="api-key" placeholder="sk-ant-… Anthropic key" autocomplete="off">
+      <input type="password" class="api-key-input" id="tavily-key" placeholder="tvly-… Tavily key" autocomplete="off">
+      <button class="run-btn" id="run-btn" onclick="runNewsroom()">▶ Run Newsroom</button>
+      <span class="run-status" id="run-status">Enter both API keys, then run.</span>
+    </div>
+
+    <!-- PIPELINE -->
+    <div class="pipeline">
+      <div class="agent-card" id="agent-1">
+        <div class="agent-number">AGENT 01</div>
+        <div class="agent-name">The Scanner</div>
+        <div class="agent-desc">Scans consciousness, AI & contemplative science sources</div>
+        <span class="agent-status" id="status-1">Idle</span>
+      </div>
+      <div class="agent-card" id="agent-2">
+        <div class="agent-number">AGENT 02</div>
+        <div class="agent-name">The Filter</div>
+        <div class="agent-desc">Asks your pivotal questions. Cuts noise → signal</div>
+        <span class="agent-status" id="status-2">Idle</span>
+      </div>
+      <div class="agent-card" id="agent-3">
+        <div class="agent-number">AGENT 03</div>
+        <div class="agent-name">The Writer</div>
+        <div class="agent-desc">Drafts platform content in Sunny's voice</div>
+        <span class="agent-status" id="status-3">Idle</span>
+      </div>
+      <div class="agent-card" id="agent-4">
+        <div class="agent-number">AGENT 04</div>
+        <div class="agent-name">Trend Watch</div>
+        <div class="agent-desc">Detects trending conversations, drafts replies</div>
+        <span class="agent-status" id="status-4">Idle</span>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results-section" id="results-section">
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">◎</div>
+        <p>Your curated intelligence will appear here.</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ── Global story cache for card generator ──
+let storyDataCache = [];
+let draftDataCache = [];
+let trendDataCache = [];
+
+// ── Robust JSON cleaner — fixes literal newlines and unescaped quotes inside strings ──
+function cleanJSON(text) {
+  // Strip markdown code fences
+  text = text.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+  // Normalize line endings
+  text = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+
+  // Walk char by char — track whether we're inside a JSON string
+  // Handle: literal newlines → space, unescaped quotes inside strings → escaped
+  const out = [];
+  let inString = false;
+  let i = 0;
+  while (i < text.length) {
+    const ch = text[i];
+    const prev = i > 0 ? text[i - 1] : '';
+
+    if (ch === '"') {
+      if (!inString) {
+        // Opening quote
+        inString = true;
+        out.push(ch);
+      } else {
+        // Could be closing quote or unescaped quote inside string
+        // Count preceding backslashes to determine if escaped
+        let backslashes = 0;
+        let j = i - 1;
+        while (j >= 0 && text[j] === '\\') { backslashes++; j--; }
+        if (backslashes % 2 === 0) {
+          // Even number of backslashes = this quote is NOT escaped = closing quote
+          inString = false;
+          out.push(ch);
+        } else {
+          // Odd = already escaped, just push
+          out.push(ch);
+        }
+      }
+    } else if (inString && ch === '\n') {
+      // Literal newline inside string — replace with \n escape sequence
+      out.push('\\n');
+    } else if (inString && ch === '\t') {
+      // Literal tab inside string
+      out.push('\\t');
+    } else {
+      out.push(ch);
+    }
+    i++;
+  }
+
+  return out.join('')
+    .replace(/,(\s*[}\]])/g, '$1'); // trailing commas
+}
+
+// ── Convert plain URLs to clickable links and newlines to <br> ──
+function linkifyText(text) {
+  if (!text) return '';
+  const a = (href, label) => `<a href="${href}" target="_blank" rel="noopener" style="color:var(--teal-light);text-decoration:underline;">${label}</a>`;
+  return text
+    // Markdown [text](url)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => a(url, label))
+    // Bare https:// URLs — strip trailing punctuation like periods/commas
+    .replace(/(https?:\/\/[^\s<>")\],]+)/g, (url) => {
+      const clean = url.replace(/[.,;!?]+$/, '');
+      const trail = url.slice(clean.length);
+      return a(clean, clean) + trail;
+    })
+    .replace(/\n/g, '<br>');
+}
+
+// ── Persist API key ──
+const apiKeyInput = document.getElementById('api-key');
+const savedKey = localStorage.getItem('anthropic_api_key');
+if (savedKey) apiKeyInput.value = savedKey;
+apiKeyInput.addEventListener('input', () => {
+  localStorage.setItem('anthropic_api_key', apiKeyInput.value.trim());
+});
+
+const tavilyInput = document.getElementById('tavily-key');
+const savedTavilyKey = localStorage.getItem('tavily_api_key');
+if (savedTavilyKey) tavilyInput.value = savedTavilyKey;
+tavilyInput.addEventListener('input', () => {
+  localStorage.setItem('tavily_api_key', tavilyInput.value.trim());
+});
+
+// ── Toggle source tags ──
+document.querySelectorAll('.source-tag').forEach(tag => {
+  tag.addEventListener('click', () => tag.classList.toggle('active'));
+});
+document.querySelectorAll('.platform-btn').forEach(btn => {
+  btn.addEventListener('click', () => btn.classList.toggle('active'));
+});
+
+// ── Get selected values ──
+function getActiveSources() {
+  return [...document.querySelectorAll('.source-tag.active')].map(t => ({
+    label: t.dataset.source, lane: t.dataset.lane, query: t.dataset.query, days: parseInt(t.dataset.days, 10) || 60
+  }));
+}
+function getActiveFilters() {
+  return [...document.querySelectorAll('.filter-question input:checked')].map(i => i.value);
+}
+function getActivePlatforms() {
+  return [...document.querySelectorAll('.platform-btn.active')].map(b => b.dataset.platform);
+}
+
+// ── Agent state helpers ──
+function setAgent(n, state, label) {
+  const card = document.getElementById(`agent-${n}`);
+  const status = document.getElementById(`status-${n}`);
+  card.className = 'agent-card' + (state === 'active' ? ' active' : state === 'done' ? ' done' : '');
+  status.textContent = label;
+}
+function setStatus(msg) {
+  document.getElementById('run-status').innerHTML = msg;
+}
+
+// ── Tab switching for drafts ──
+function switchTab(storyIndex, platform) {
+  document.querySelectorAll(`[data-story="${storyIndex}"] .draft-tab`).forEach(t => {
+    t.classList.toggle('active', t.dataset.tab === platform);
+  });
+  document.querySelectorAll(`[data-story="${storyIndex}"] .draft-content`).forEach(c => {
+    c.classList.toggle('visible', c.dataset.tab === platform);
+  });
+}
+
+function copyText(btn) {
+  const content = btn.closest('.draft-content').textContent.replace('Copy', '').trim();
+  navigator.clipboard.writeText(content);
+  btn.textContent = 'Copied!';
+  setTimeout(() => btn.textContent = 'Copy', 2000);
+}
+
+// ── MAIN ORCHESTRATOR ──
+async function runNewsroom() {
+  const btn = document.getElementById('run-btn');
+  btn.disabled = true;
+
+  const apiKey = document.getElementById('api-key').value.trim();
+  const tavilyKey = document.getElementById('tavily-key').value.trim();
+  if (!apiKey) {
+    setStatus('Please enter your Anthropic API key.');
+    btn.disabled = false;
+    return;
+  }
+  if (!tavilyKey) {
+    setStatus('Please enter your Tavily API key (free at tavily.com).');
+    btn.disabled = false;
+    return;
+  }
+
+  const sources = getActiveSources();
+  const filters = getActiveFilters();
+  const platforms = getActivePlatforms();
+
+  if (!sources.length || !filters.length) {
+    setStatus('Please select at least one source and one filter question.');
+    btn.disabled = false;
+    return;
+  }
+
+  const apiHeaders = {
+    "Content-Type": "application/json",
+    "x-api-key": apiKey,
+    "anthropic-version": "2023-06-01",
+    "anthropic-dangerous-direct-browser-access": "true"
+  };
+
+  document.getElementById('results-section').innerHTML = '';
+  [1,2,3,4].forEach(n => setAgent(n, '', 'Idle'));
+
+  // ── AGENT 1: REAL WEB SEARCH via Tavily ──
+  setAgent(1, 'active', 'Searching...');
+  setStatus('<span class="spinner"></span>Agent 1 searching real sources...');
+
+  let rawStories = [];
+  try {
+    // One Tavily search per active lane. Science lane: peer-reviewed + science journalism.
+    // Pulse lane: reporting and data on what readers are living through now.
+    const SCIENCE_DOMAINS = [
+      'nature.com','science.org','pnas.org','frontiersin.org',
+      'journals.plos.org','ncbi.nlm.nih.gov','pubmed.ncbi.nlm.nih.gov',
+      'sciencedirect.com','apa.org','psycnet.apa.org','springer.com',
+      'wiley.com','cell.com','tandfonline.com','sagepub.com',
+      'scientificamerican.com','theatlantic.com','aeon.co',
+      'nautil.us','psyche.co','newscientist.com','sciencenews.org',
+      'quantamagazine.org','noema.com','bigthink.com'
+    ];
+    const PULSE_DOMAINS = [
+      'theatlantic.com','nytimes.com','theguardian.com','washingtonpost.com',
+      'npr.org','apnews.com','time.com','vox.com','hbr.org','fastcompany.com',
+      'fortune.com','axios.com','thecut.com','pewresearch.org','news.gallup.com','gallup.com'
+    ];
+    const searchResults = await Promise.all(
+      sources.map(src =>
+        fetch('https://api.tavily.com/search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            api_key: tavilyKey,
+            query: src.query,
+            max_results: 5,
+            search_depth: 'advanced',
+            include_answer: false,
+            use_cache: false,
+            days: src.days,
+            include_domains: src.lane === 'pulse' ? PULSE_DOMAINS : SCIENCE_DOMAINS
+          })
+        }).then(r => r.json())
+          .then(d => ({ lane: src.lane, results: d.results || [] }))
+          .catch(() => ({ lane: src.lane, results: [] }))
+      )
+    );
+
+    // Combine, deduplicate by URL, map to story format
+    const seen = new Set();
+    for (const batch of searchResults) {
+      for (const item of (batch.results || [])) {
+        if (!seen.has(item.url)) {
+          seen.add(item.url);
+          let hostname = item.url;
+          try { hostname = new URL(item.url).hostname.replace('www.', ''); } catch(e) {}
+          rawStories.push({
+            headline: item.title || '',
+            source: hostname,
+            date: item.published_date || '',
+            teaser: (item.content || '').slice(0, 250),
+            url: item.url,
+            lane: batch.lane
+          });
+        }
+      }
+    }
+    // Drop only results with an explicit date before 2020 — keep undated ones
+    // (many peer-reviewed sources don't expose published_date in Tavily metadata)
+    rawStories = rawStories.filter(s => {
+      if (!s.date) return true; // keep if no date — let Agent 2 quality-filter it
+      const year = parseInt(s.date.slice(0, 4));
+      return year >= 2020;
+    });
+    if (!rawStories.length) throw new Error('No results returned. Check your Tavily key.');
+  } catch(e) {
+    setStatus('Agent 1 error: ' + e.message);
+    btn.disabled = false;
+    return;
+  }
+
+  setAgent(1, 'done', `Found ${rawStories.length} stories`);
+
+  // ── AGENT 2: ALIGNMENT ENGINE ──
+  setAgent(2, 'active', 'Analyzing...');
+  setStatus(`<span class="spinner"></span>Agent 2 running alignment analysis...`);
+
+  const filterPrompt = `Research and culture analyst for Sunny Lane, author of "Competent Collapse: Five States of Consciousness in One Real Life," a teaching memoir.
+
+READER: Women who are holding it all together and coming apart on the inside. Competent, high-functioning, exhausted. They have tried knowing more, working harder, and practicing better, and still cannot access themselves consistently.
+
+THE MAP: Five states on one axis: where awareness is in relation to experience. Definitions are locked. Use them exactly.
+
+Foundation: Awareness absorbed in experience. Identity is inside the experience. Circumstances feel all-consuming. Awareness can't keep up. Includes busy, fun, even joyful immersion, as well as distress.
+
+Source: Awareness beneath experience. The stillness underneath thought, present before any of it began. Awareness absent of thought.
+
+Witness: Awareness alongside experience. The stillness of Source begins to appear in everyday life. Dual awareness, with effort. Access arrives and recedes.
+
+Heart: Awareness alongside experience, held with ease. Witness becomes easier to hold. Dual awareness with less effort. Grief and love in the same moment is its signature occasion. The state itself is the ease.
+
+Integrated: Awareness present within experience. Experience still contracts. Identity does not. The same position as Foundation, with awareness intact.
+
+TAGGING RULES:
+1. Tag the story by what it reveals about the map. Stories have no state; readers do. Never describe a story as "in" or "written from" a state.
+2. Self-monitoring, metacognition, mindfulness-as-attention-training, and "noticing your thoughts" are mind activity. They are never Witness. Witness requires stillness present underneath full activity.
+3. Grief or loss alone is never Heart. Heart requires ease in holding awareness alongside hard experience.
+4. Burnout, overwork, rumination, stress reactivity, and absorbed busyness (including enjoyable busyness) point to Foundation.
+5. The states are ordinary and already present in everyday life. Reject framings of awakening, enlightenment, ego dissolution, peak or mystical experience. If a story only works under that framing, drop it.
+6. Some stories speak to the map as a whole rather than one state. Use "State and trait" for research on repeated practice building a steadier baseline. Use "Predictive Consequence Model" for research on how inner state shapes what we notice, what we make it mean, what we do, and what it creates.
+7. If no tag is earned, set relevance_score to 1 and leave the story out. A forced tag is worse than a dropped story.
+8. Research may be "consistent with" or "appear to describe" a state. It never proves, validates, or confirms the map. Sunny makes no clinical or diagnostic claims.
+
+state_connection must be exactly one of: Foundation, Source, Witness, Heart, Integrated, State and trait, Predictive Consequence Model.
+
+Stories: ${JSON.stringify(rawStories)}
+Filter criteria: ${filters.map((f,i) => `${i+1}. ${f}`).join('\n')}
+
+SOURCE QUALITY. Every story arrives with a "lane" field: "science" or "pulse." Apply the gate for its lane.
+
+SCIENCE LANE: Pass only (a) peer-reviewed journals: Nature, Science, PNAS, Frontiers, PLOS, Cell, APA journals, Springer, Wiley, Elsevier/ScienceDirect, PubMed-indexed sources, Sage, Taylor & Francis, or (b) science journalism that cites primary research: Scientific American, The Atlantic, Aeon, Nautilus, Psyche, New Scientist, Science News, Quanta Magazine, Noema, Big Think. Reject personal blogs, LinkedIn articles, think pieces without a cited study, aggregators, press releases without a linked study, and unknown PDFs. Prefer 2020 to present. Flag older work with "older_source": true.
+
+PULSE LANE: Pass only reporting, data, or analysis from: The Atlantic, The New York Times, The Guardian, The Washington Post, NPR, AP, Time, Vox, Harvard Business Review, Fast Company, Fortune, Axios, The Cut, Pew Research Center, Gallup. Reject opinion pieces built on a single anecdote, listicles, advice columns, celebrity coverage, and anything older than 30 days. Pulse stories must show what women are living through right now: workload, exhaustion, caregiving, identity, or AI and self-worth.
+
+A story that fails its gate gets relevance_score 1 and is left out.
+
+SELECTION: Return up to 5 stories. Aim for 3 science and 2 pulse. If one lane has nothing that earns a tag, return fewer rather than lowering the bar.
+
+PAIRING: Where a pulse story and a science story speak to the same state, set "pairs_with" on each to the other's headline. Otherwise leave "pairs_with" empty.
+
+Return a JSON array. Each object: "headline", "source", "date", "teaser", "url", "lane", "relevance_score" (1-10), "state_connection", "pairs_with", "core_thesis" (1 sentence), "model_type" (science lane: one of theory of consciousness / neuroscience explanation / phenomenology / contemplative description / cognitive-attentional model / developmental awareness model / identity-stability model; pulse lane: "cultural conversation"), "five_state_alignment" (2-3 sentences, using the locked definition), "divergences" (1-2 sentences), "strengthens" (1-2 sentences), "challenges" (1-2 sentences), "ai_implications" (only if the story involves AI, otherwise empty), "key_question". JSON only.`;
+
+  let filteredStories = [];
+  try {
+    const r2 = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: apiHeaders,
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 5000,
+        messages: [{ role: "user", content: filterPrompt }]
+      })
+    });
+    const d2 = await r2.json();
+    if (d2.error) throw new Error(d2.error.message);
+    const text2 = d2.content.map(i => i.text || '').join('');
+    filteredStories = JSON.parse(cleanJSON(text2));
+  } catch(e) {
+    setStatus('Agent 2 error: ' + e.message);
+    btn.disabled = false;
+    return;
+  }
+
+  setAgent(2, 'done', `Filtered to ${filteredStories.length} stories`);
+
+  // ── AGENT 3: WRITE ──
+  setAgent(3, 'active', 'Drafting content...');
+  setStatus(`<span class="spinner"></span>Agent 3 writing platform drafts in Sunny's voice...`);
+
+  const writePrompt = `Write content drafts in Sunny Lane's voice. Sunny is the author of "Competent Collapse: Five States of Consciousness in One Real Life," a teaching memoir. Core idea: the state of consciousness we are in shapes what we notice, what we make it mean, what we do, and what it creates. Knowing where we are standing gives us somewhere to stand.
+
+READER: Women who are holding it all together and coming apart on the inside. Competent, high-functioning, exhausted. Write so she recognizes her own life. Never write at her or prescribe to her.
+
+THE MAP (locked definitions, use exactly):
+Foundation: Awareness absorbed in experience. Identity is inside the experience. Circumstances feel all-consuming. Awareness can't keep up.
+Source: Awareness beneath experience. The stillness underneath thought. Awareness absent of thought.
+Witness: Awareness alongside experience. Dual awareness, with effort.
+Heart: Awareness alongside experience, held with ease. Dual awareness with less effort.
+Integrated: Awareness present within experience. Experience still contracts. Identity does not.
+The states are ordinary and already present in everyday life. Never frame them as rare, earned, mystical, or peak experiences.
+
+VOICE:
+- First person. Plain words. Translate all academic language into everyday terms.
+- Vary sentence length. Short declarative sentences are a tool for landing a point, used on purpose, never as the default rhythm.
+- Hold two true things without resolving them when the material calls for it.
+- One small, honest, slightly wry observation is welcome when the subject is heavy.
+- "We" and "our" carry general statements about people. Use "you" only for a single moment of direct recognition.
+- Self-help clichés, tips, steps, and prescriptions are out. "You should" is out.
+
+HARD RULES:
+- No em dashes. Use a period, comma, colon, or parentheses.
+- No "not X but Y" constructions, including "it isn't X, it's Y" and "less X, more Y." State what is true.
+- State names are capitalized proper nouns: Foundation, Source, Witness, Heart, Integrated. Name a state once per piece, at most twice in the Substack essay.
+- Self-monitoring and noticing thoughts are never called Witness.
+- Use the word "recognition" sparingly. Say the plain thing instead: noticing where we are.
+- Research is "consistent with" or "appears to describe" a state, or Sunny writes "what I call Foundation." Research never proves the map. Write "I make no claim," never "the map makes no claim." No clinical or diagnostic language.
+- AI appears only when the story itself involves AI.
+- Never mention Sunny's children, family members, or personal events from the book. Personal material is limited to Sunny's own practice and observations.
+
+For each story write THREE drafts:
+
+"substack": 7-part essay. (1) Hook that opens on something the reader has lived (1-2 sentences). (2) What the article found, in plain language, with the URL included naturally (2-3 sentences). (3) What most readers miss (1-2 sentences). (4) What this shows about the map: name the state and why, using its locked definition. (5) Where the research stops or diverges from the map (1-2 sentences, honest). (6) Why it matters for the reader's ordinary week. Include AI here only if the story involves AI. (7) Closing line that opens a question rather than tying a bow. End with exactly: "Curious which room you spend the most time in? Take the 5 States Assessment at sunnymlane.com"
+
+"video": 60 to 90 second spoken script for a teleprompter. (1) One-sentence opener the viewer recognizes from her own life. (2) What the research found, in plain language. (3) The implication most people miss. (4) The state it speaks to, named once, defined in one plain sentence. (5) One closing line that stays with her. Tone: calm, warm, observational. Short paragraphs, one breath each. End with: "The 5 States Assessment is linked in my bio."
+
+"notebooklm": Plain-text research brief for a general audience, conversational, like explaining to a curious friend. Use these exact headings: STUDY / SOURCE / URL / WHAT THEY STUDIED (1-2 sentences, everyday language) / WHAT THEY FOUND (2-3 sentences in concrete human terms, for example "people's minds quieted" in place of "reduced DMN activation") / WHY THAT'S INTERESTING (1-2 sentences) / HOW THIS CONNECTS TO THE MAP (2-3 sentences, hedged, "one way to read this...") / WHERE THE RESEARCH STOPS (1-2 sentences, honest) / WHY IT MATTERS NOW (include only if the research involves AI, otherwise omit) / THE QUESTION IT LEAVES ME WITH (1 sentence, genuinely open).
+
+Stories:
+${JSON.stringify(filteredStories.map(s => ({
+  headline: s.headline, source: s.source, teaser: s.teaser, url: s.url,
+  lane: s.lane, state_connection: s.state_connection,
+  five_state_alignment: s.five_state_alignment,
+  divergences: s.divergences,
+  strengthens: s.strengthens,
+  ai_implications: s.ai_implications,
+  key_question: s.key_question
+})))}
+
+JSON array only, one object per story, keys: "substack", "video", "notebooklm". No markdown.`;
+
+  let contentDrafts = [];
+  try {
+    const r3 = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: apiHeaders,
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 16000,
+        messages: [{ role: "user", content: writePrompt }]
+      })
+    });
+    const d3 = await r3.json();
+    if (d3.error) throw new Error(d3.error.message);
+    const text3 = d3.content.map(i => i.text || '').join('');
+    contentDrafts = JSON.parse(cleanJSON(text3));
+  } catch(e) {
+    setStatus('Agent 3 error: ' + e.message);
+    btn.disabled = false;
+    return;
+  }
+
+  setAgent(3, 'done', 'Drafts ready');
+
+  // ── AGENT 4: REAL TRENDING SEARCH via Tavily ──
+  setAgent(4, 'active', 'Scanning trends...');
+  setStatus(`<span class="spinner"></span>Agent 4 searching real trending conversations...`);
+
+  let trendData = [];
+  const currentYear = new Date().getFullYear();
+  // Consciousness-forward publications — science, culture, philosophy
+  const trendDomains = [
+    'aeon.co', 'nautil.us', 'psyche.co', 'scientificamerican.com',
+    'newscientist.com', 'nature.com', 'sciencenews.org', 'bigthink.com',
+    'theatlantic.com', 'newyorker.com', 'theguardian.com', 'nytimes.com',
+    'psychologytoday.com', 'wired.com', 'technologyreview.com',
+    'forbes.com', 'hbr.org', 'economist.com', 'noema.com'
+    // edge.org removed — archival site, articles have no reliable date metadata
+  ];
+  const trendToday = new Date().toISOString().slice(0, 10); // cache-buster
+  try {
+    const trendResults = await Promise.all([
+      // Hard problem of consciousness, subjective experience, philosophy of mind
+      fetch('https://api.tavily.com/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          api_key: tavilyKey,
+          query: `hard problem consciousness subjective experience philosophy mind ${trendToday}`,
+          max_results: 4,
+          search_depth: 'advanced',
+          include_answer: false,
+          use_cache: false,
+          days: 60,
+          include_domains: trendDomains
+        })
+      }).then(r => r.json()).catch(() => ({ results: [] })),
+      // Neuroscience of self — default mode network, predictive processing, constructed self
+      fetch('https://api.tavily.com/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          api_key: tavilyKey,
+          query: `neuroscience self default mode network predictive processing identity brain ${trendToday}`,
+          max_results: 4,
+          search_depth: 'advanced',
+          include_answer: false,
+          use_cache: false,
+          days: 60,
+          include_domains: trendDomains
+        })
+      }).then(r => r.json()).catch(() => ({ results: [] })),
+      // Contemplative science, attention, nondual awareness going mainstream
+      fetch('https://api.tavily.com/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          api_key: tavilyKey,
+          query: `contemplative science nondual awareness attention mindfulness research selfless ${trendToday}`,
+          max_results: 4,
+          search_depth: 'advanced',
+          include_answer: false,
+          use_cache: false,
+          days: 60,
+          include_domains: trendDomains
+        })
+      }).then(r => r.json()).catch(() => ({ results: [] })),
+      // Michael Pollan, psychedelics, consciousness range, ego dissolution
+      fetch('https://api.tavily.com/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          api_key: tavilyKey,
+          query: `Michael Pollan consciousness psychedelics ego dissolution awareness mind ${trendToday}`,
+          max_results: 3,
+          search_depth: 'advanced',
+          include_answer: false,
+          use_cache: false,
+          days: 90,
+          include_domains: trendDomains
+        })
+      }).then(r => r.json()).catch(() => ({ results: [] })),
+      // AI, consciousness, identity — current news/debate
+      fetch('https://api.tavily.com/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          api_key: tavilyKey,
+          query: `consciousness AI sentience identity human awareness what remains ${trendToday}`,
+          max_results: 3,
+          search_depth: 'advanced',
+          include_answer: false,
+          use_cache: false,
+          days: 30,
+          include_domains: trendDomains,
+          topic: 'news'
+        })
+      }).then(r => r.json()).catch(() => ({ results: [] }))
+    ]);
+
+    const psychedelicsKeywords = ['psychedelic', 'psilocybin', 'mdma', 'ketamine', 'lsd', 'ayahuasca', 'dmt', 'plant medicine', 'magic mushroom', 'microdosing'];
+    const seen = new Set();
+    // Round-robin across batches so every query topic gets representation
+    const maxPerBatch = Math.max(...trendResults.map(b => (b.results || []).length));
+    for (let i = 0; i < maxPerBatch; i++) {
+      for (const batch of trendResults) {
+        const item = (batch.results || [])[i];
+        if (!item || seen.has(item.url)) continue;
+        seen.add(item.url);
+        let hostname = item.url;
+        try { hostname = new URL(item.url).hostname.replace('www.', ''); } catch(e) {}
+        const combined = ((item.title || '') + ' ' + (item.content || '')).toLowerCase();
+        const hasPollan = combined.includes('pollan');
+        const sensitive = !hasPollan && psychedelicsKeywords.some(k => combined.includes(k));
+        trendData.push({
+          title: item.title || '',
+          url: item.url,
+          source: hostname,
+          date: item.published_date || '',
+          snippet: (item.content || '').slice(0, 200),
+          sensitive: sensitive
+        });
+      }
+    }
+  } catch(e) {
+    trendData = [];
+  }
+
+  // Drop only results with an explicit date before 2022 — keep undated ones
+  // (Aeon, Nautilus, Psyche often don't expose published_date in metadata)
+  trendData = trendData.filter(t => {
+    if (!t.date) return true; // keep if no date — show "date unavailable" in UI
+    const year = parseInt(t.date.slice(0, 4));
+    return year >= 2022;
+  });
+
+  // Cap at 6 after round-robin dedup
+  trendData = trendData.slice(0, 6);
+
+  // ── AGENT 4b: WRITE SUBSTACK NOTES FOR EACH TREND ──
+  if (trendData.length) {
+    try {
+      const notePrompt = `For each article, write two things in Sunny Lane's voice (author of "The Last Human Skill").
+
+VOICE: Direct. Short sentences. First person. Peer in the conversation, not an authority. Start with what's genuinely true or resonant. Then lightly note where a different frame opens it up. Five-State framework is one tool among many — "one way to look at this," "through the lens I use." End with an observation, not a conclusion. No hedging words, no "what if," no "fascinating," no book title, no hashtags.
+
+For each article return two fields:
+
+"summary": 2-3 plain-language sentences covering the key points of the article. What is it actually arguing? What did they find? Written neutrally, not in Sunny's voice.
+
+"note": 3-5 sentences in Sunny's voice. Sentence 1: something genuinely true in the piece. Sentences 2-3: where a different frame opens it up, stated lightly. Final sentence: grounded observation. End with the article URL on its own line: "Full piece: [url]"
+
+Articles:
+${JSON.stringify(trendData.filter(t => !t.sensitive).map(t => ({ title: t.title, source: t.source, snippet: t.snippet, url: t.url })))}
+
+JSON array only, one object per article in order, keys "summary" and "note". No markdown.`;
+
+      const rNote = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: apiHeaders,
+        body: JSON.stringify({
+          model: "claude-sonnet-4-6",
+          max_tokens: 2000,
+          messages: [{ role: "user", content: notePrompt }]
+        })
+      });
+      const dNote = await rNote.json();
+      if (!dNote.error) {
+        const noteText = dNote.content.map(i => i.text || '').join('');
+        const notes = JSON.parse(cleanJSON(noteText));
+        // Map summary + note back to non-sensitive items only
+        let noteIdx = 0;
+        trendData.forEach(t => {
+          if (!t.sensitive) {
+            t.summary = (notes[noteIdx] && notes[noteIdx].summary) || '';
+            t.note = (notes[noteIdx] && notes[noteIdx].note) || '';
+            noteIdx++;
+          }
+        });
+      }
+    } catch(e) {
+      // Notes failed — non-blocking, trends still show
+      console.warn('Trend notes error:', e);
+    }
+  }
+
+  setAgent(4, 'done', `${trendData.length} trending found`);
+  setStatus(`✦ Complete — ${filteredStories.length} stories analyzed`);
+
+  // ── RENDER RESULTS ──
+  const section = document.getElementById('results-section');
+  section.innerHTML = '';
+
+  if (trendData && trendData.length) {
+    const ta = document.createElement('div');
+    ta.className = 'trend-alert';
+    ta.style.animationDelay = '0s';
+    ta.innerHTML = `
+      <div class="trend-alert-header">
+        <span class="trend-pulse"></span>
+        <span class="trend-alert-label">Trending Now · Real Conversations Happening</span>
+        <button onclick="buildTrendNotebookLM()" style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;background:none;border:1px solid var(--teal);color:var(--teal);padding:0.25rem 0.65rem;cursor:pointer;border-radius:2px;flex-shrink:0;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Build Trends → NotebookLM</button>
+      </div>
+      ${trendData.map((t, ti) => `
+        <div style="border-top:1px solid var(--border);padding-top:0.75rem;margin-top:0.75rem;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--teal);margin-bottom:0.3rem;">${t.source}${t.date ? `<span style="color:var(--text-muted);margin-left:0.5rem;">${t.date}</span>` : '<span style="color:var(--text-muted);margin-left:0.5rem;opacity:0.5;">date unavailable</span>'}</div>
+          <a href="${t.url}" target="_blank" rel="noopener" style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:600;color:var(--text);text-decoration:none;line-height:1.4;display:block;margin-bottom:0.4rem;">${t.title}</a>
+          <div style="font-size:0.78rem;color:var(--text-sub);line-height:1.65;margin-bottom:0.5rem;">${t.snippet}</div>
+          ${t.summary ? `<div style="font-size:0.78rem;color:var(--text-muted);line-height:1.65;margin-bottom:0.65rem;font-style:italic;">${t.summary}</div>` : ''}
+          ${t.sensitive ? `
+          <div style="background:rgba(180,80,60,0.08);border-left:2px solid var(--amber);padding:0.6rem 0.85rem;margin-top:0.25rem;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.55rem;color:var(--amber);letter-spacing:0.1em;margin-bottom:0.3rem;">⚠ REVIEW BEFORE USING</div>
+            <div style="font-size:0.75rem;color:var(--text-sub);line-height:1.6;">This article touches on psychedelics or altered states. No draft has been auto-generated — you have strong views here that need your own framing.</div>
+          </div>` : t.note ? `
+          <div style="background:var(--teal-dim);border-left:2px solid var(--teal);padding:0.65rem 0.85rem;margin-top:0.25rem;border-radius:0 3px 3px 0;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.55rem;color:var(--teal);letter-spacing:0.1em;margin-bottom:0.4rem;">SUBSTACK NOTE</div>
+            <div id="trend-note-${ti}" style="font-size:0.82rem;color:var(--text);line-height:1.7;white-space:pre-line;">${t.note}</div>
+            <button onclick="copyTrendNote(${ti})" style="margin-top:0.5rem;font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;background:none;border:1px solid rgba(26,156,138,0.4);color:var(--teal);padding:0.2rem 0.6rem;cursor:pointer;border-radius:2px;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Copy Note</button>
+          </div>` : ''}
+        </div>`).join('')}`;
+    section.appendChild(ta);
+  }
+
+  const header = document.createElement('div');
+  header.className = 'results-header';
+  header.innerHTML = `<h2>Curated Intelligence</h2><div style="display:flex;align-items:center;gap:1rem;"><span class="count">${filteredStories.length} of ${rawStories.length} stories selected</span><button onclick="compileNotebookLM()" style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;background:none;border:1px solid var(--teal);color:var(--teal);padding:0.3rem 0.75rem;cursor:pointer;border-radius:2px;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Compile All → NotebookLM</button></div>`;
+  section.appendChild(header);
+
+  storyDataCache = filteredStories;
+  draftDataCache = contentDrafts;
+  trendDataCache = trendData;
+
+  filteredStories.forEach((story, i) => {
+    const drafts = contentDrafts[i] || {};
+    const delay = (i * 0.1) + 0.2;
+    const card = document.createElement('div');
+    card.className = 'story-card';
+    card.dataset.story = i;
+    card.style.animationDelay = `${delay}s`;
+
+    const draftTabs = ['substack','video','notebooklm'].map((p, pi) =>
+      `<button class="draft-tab${pi===0?' active':''}" data-tab="${p}" onclick="switchTab(${i},'${p}')">${p === 'video' ? 'Video Script' : p === 'notebooklm' ? 'NotebookLM' : 'Substack'}</button>`
+    ).join('');
+
+    const draftContents = ['substack','video','notebooklm'].map((p, pi) =>
+      `<div class="draft-content${pi===0?' visible':''}" data-tab="${p}"><button class="copy-btn" onclick="copyText(this)">Copy</button>${linkifyText(drafts[p]) || 'Draft not available.'}</div>`
+    ).join('');
+
+    const alignmentHTML = story.five_state_alignment ? `
+      <div class="drafts-section" style="margin-top:0.75rem;">
+        <div class="drafts-label">Alignment Analysis</div>
+        <div style="display:grid;gap:0.5rem;margin-top:0.5rem;">
+          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">MODEL TYPE</span>${story.model_type || ''}</div>
+          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">FIVE-STATE ALIGNMENT</span>${story.five_state_alignment}</div>
+          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--amber);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">DIVERGES</span>${story.divergences || ''}</div>
+          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--teal-light);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">STRENGTHENS YOUR ARGUMENT</span>${story.strengthens || ''}</div>
+          ${story.challenges ? `<div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--text-muted);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">CHALLENGES</span>${story.challenges}</div>` : ''}
+          ${story.ai_implications ? `<div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--text-muted);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">AI IMPLICATIONS</span>${story.ai_implications}</div>` : ''}
+          ${story.key_question ? `<div style="font-size:0.78rem;line-height:1.6;font-style:italic;border-left:2px solid var(--teal);padding-left:0.75rem;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;font-style:normal;">KEY QUESTION</span>${story.key_question}</div>` : ''}
+        </div>
+      </div>` : '';
+
+    const substackBtn = drafts.substack
+      ? `<button class="action-btn substack-copy" onclick="copySubstack(${i})">⬡ Copy Substack Draft</button>` : '';
+    const visitBtn = story.url
+      ? `<a class="action-btn" href="${story.url}" target="_blank" rel="noopener" style="text-decoration:none;">↗ Visit Study</a>` : '';
+
+    card.innerHTML = `
+      <div class="story-meta">
+        <span class="story-source">${story.source || 'Research'}</span>
+        <span class="story-state-tag">${story.state_connection || 'Consciousness'}</span>
+        <span class="story-relevance">Relevance ${story.relevance_score || '—'}/10</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--text-muted);">${story.date || ''}</span>
+      </div>
+      <div class="story-title">${story.headline}${story.date ? `<span style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;font-weight:400;color:var(--text-muted);margin-left:0.75rem;vertical-align:middle;">${story.date}</span>` : ''}</div>
+      <div class="story-summary">${story.teaser}</div>
+      <div class="story-why">Core thesis: ${story.core_thesis || story.why_it_matters || ''}</div>
+      ${alignmentHTML}
+      <div class="drafts-section" style="margin-top:0.75rem;">
+        <div class="drafts-label">Content Drafts</div>
+        <div class="drafts-tabs">${draftTabs}</div>
+        ${draftContents}
+      </div>
+      <div class="story-actions">
+        ${substackBtn}
+        ${visitBtn}
+        <button class="action-btn" onclick="generateCard(${i})">↗ Open Study Screenshot</button>
+      </div>
+    `;
+    section.appendChild(card);
+  });
+
+  // Save this run to localStorage
+  saveRun({ filteredStories, contentDrafts, trendData, platforms: ['substack','video'], rawStories });
+
+  btn.disabled = false;
+}
+
+// ── Save / restore runs ──
+function saveRun(data) {
+  try {
+    // Only save what restore needs — strip rawStories content to keep size small
+    const slim = {
+      timestamp: Date.now(),
+      platforms: data.platforms,
+      trendData: data.trendData,
+      rawCount: (data.rawStories || []).length,
+      filteredStories: data.filteredStories,
+      contentDrafts: data.contentDrafts
+    };
+    const runs = JSON.parse(localStorage.getItem('newsroom_runs') || '[]');
+    runs.unshift(slim);
+    if (runs.length > 5) runs.pop();
+    localStorage.setItem('newsroom_runs', JSON.stringify(runs));
+    renderRestoreBar();
+  } catch(e) {
+    // Storage full — drop oldest run and retry once
+    try {
+      const runs = JSON.parse(localStorage.getItem('newsroom_runs') || '[]');
+      runs.pop();
+      localStorage.setItem('newsroom_runs', JSON.stringify(runs));
+      saveRun(data);
+    } catch(e2) {
+      console.warn('Could not save run:', e2);
+    }
+  }
+}
+
+function renderRestoreBar() {
+  const runs = JSON.parse(localStorage.getItem('newsroom_runs') || '[]');
+  let bar = document.getElementById('restore-bar');
+  if (!runs.length) { if (bar) bar.remove(); return; }
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'restore-bar';
+    bar.style.cssText = 'background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:0.6rem 1.5rem;display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;';
+    document.querySelector('.content-area').insertBefore(bar, document.querySelector('.run-bar').nextSibling);
+  }
+  bar.innerHTML = '<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.6rem;color:var(--text-muted);letter-spacing:0.12em;text-transform:uppercase;">Saved Runs</span>' +
+    runs.map((r, i) => {
+      const d = new Date(r.timestamp);
+      const label = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      const storyCount = (r.filteredStories || []).length;
+      const hasDrafts = (r.contentDrafts || []).some(d => d && Object.keys(d).length);
+      return `<button onclick="restoreRun(${i})" style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;background:none;border:1px solid var(--border);padding:0.25rem 0.6rem;cursor:pointer;border-radius:2px;color:var(--text-sub);" onmouseover="this.style.background='var(--teal-dim)';this.style.color='var(--teal-light)';this.style.borderColor='var(--teal)'" onmouseout="this.style.background='none';this.style.color='var(--text-sub)';this.style.borderColor='var(--border)'">${label} · ${storyCount} stories${hasDrafts ? '' : ' · no drafts'}</button>`;
+    }).join('');
+}
+
+function restoreRun(i) {
+  try {
+    const raw = localStorage.getItem('newsroom_runs');
+    if (!raw) { setStatus('No saved runs found in storage.'); return; }
+    const runs = JSON.parse(raw);
+    const run = runs[i];
+    if (!run) { setStatus('Run ' + i + ' not found.'); return; }
+
+    const filteredStories = run.filteredStories || [];
+    const contentDrafts = run.contentDrafts || [];
+    const trendData = run.trendData || null;
+    const rawCount = run.rawCount || '?';
+
+    if (!filteredStories.length) {
+      setStatus('This saved run has no stories — it may have been saved before a successful run completed.');
+      return;
+    }
+
+    storyDataCache = filteredStories;
+    draftDataCache = contentDrafts;
+    trendDataCache = run.trendData || [];
+    [1,2,3,4].forEach(n => setAgent(n, 'done', 'Restored'));
+    setStatus(`✦ Restored — ${filteredStories.length} stories`);
+    const pb = document.getElementById('progressBar'); if (pb) pb.style.width = '100%';
+
+  const section = document.getElementById('results-section');
+  section.innerHTML = '';
+
+  if (trendData && trendData.length) {
+    const ta = document.createElement('div');
+    ta.className = 'trend-alert';
+    ta.innerHTML = `
+      <div class="trend-alert-header"><span class="trend-pulse"></span><span class="trend-alert-label">Trending Now · Real Conversations Happening</span><button onclick="buildTrendNotebookLM()" style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;background:none;border:1px solid var(--teal);color:var(--teal);padding:0.25rem 0.65rem;cursor:pointer;border-radius:2px;flex-shrink:0;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Build Trends → NotebookLM</button></div>
+      ${trendData.map((t, ti) => `
+        <div style="border-top:1px solid var(--border);padding-top:0.75rem;margin-top:0.75rem;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--teal);margin-bottom:0.3rem;">${t.source}${t.date ? `<span style="color:var(--text-muted);margin-left:0.5rem;">${t.date}</span>` : '<span style="color:var(--text-muted);margin-left:0.5rem;opacity:0.5;">date unavailable</span>'}</div>
+          <a href="${t.url}" target="_blank" rel="noopener" style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:600;color:var(--text);text-decoration:none;line-height:1.4;display:block;margin-bottom:0.4rem;">${t.title}</a>
+          <div style="font-size:0.78rem;color:var(--text-sub);line-height:1.65;margin-bottom:0.5rem;">${t.snippet}</div>
+          ${t.summary ? `<div style="font-size:0.78rem;color:var(--text-muted);line-height:1.65;margin-bottom:0.65rem;font-style:italic;">${t.summary}</div>` : ''}
+          ${t.sensitive ? `
+          <div style="background:rgba(180,80,60,0.08);border-left:2px solid var(--amber);padding:0.6rem 0.85rem;margin-top:0.25rem;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.55rem;color:var(--amber);letter-spacing:0.1em;margin-bottom:0.3rem;">⚠ REVIEW BEFORE USING</div>
+            <div style="font-size:0.75rem;color:var(--text-sub);line-height:1.6;">This article touches on psychedelics or altered states. No draft has been auto-generated — you have strong views here that need your own framing.</div>
+          </div>` : t.note ? `
+          <div style="background:var(--teal-dim);border-left:2px solid var(--teal);padding:0.65rem 0.85rem;margin-top:0.25rem;border-radius:0 3px 3px 0;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.55rem;color:var(--teal);letter-spacing:0.1em;margin-bottom:0.4rem;">SUBSTACK NOTE</div>
+            <div id="trend-note-${ti}" style="font-size:0.82rem;color:var(--text);line-height:1.7;white-space:pre-line;">${t.note}</div>
+            <button onclick="copyTrendNote(${ti})" style="margin-top:0.5rem;font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;background:none;border:1px solid rgba(26,156,138,0.4);color:var(--teal);padding:0.2rem 0.6rem;cursor:pointer;border-radius:2px;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Copy Note</button>
+          </div>` : ''}
+        </div>`).join('')}`;
+    section.appendChild(ta);
+  }
+
+  const header = document.createElement('div');
+  header.className = 'results-header';
+  header.innerHTML = `<h2>Curated Intelligence</h2><div style="display:flex;align-items:center;gap:1rem;"><span class="count">${filteredStories.length} of ${rawCount} stories selected</span><button onclick="compileNotebookLM()" style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;background:none;border:1px solid var(--teal);color:var(--teal);padding:0.3rem 0.75rem;cursor:pointer;border-radius:2px;" onmouseover="this.style.background='var(--teal)';this.style.color='var(--bg)'" onmouseout="this.style.background='none';this.style.color='var(--teal)'">⬡ Compile All → NotebookLM</button></div>`;
+  section.appendChild(header);
+
+  filteredStories.forEach((story, i) => {
+    const drafts = contentDrafts[i] || {};
+    const card = document.createElement('div');
+    card.className = 'story-card';
+    card.dataset.story = i;
+    // Skip fadeUp animation for restored cards — they should appear immediately
+    card.style.animation = 'none';
+    card.style.opacity = '1';
+    card.style.transform = 'translateY(0)';
+
+    const draftTabs = ['substack','video','notebooklm'].map((p, pi) =>
+      `<button class="draft-tab${pi===0?' active':''}" data-tab="${p}" onclick="switchTab(${i},'${p}')">${p==='video'?'Video Script':p==='notebooklm'?'NotebookLM':'Substack'}</button>`
+    ).join('');
+    const draftContents = ['substack','video','notebooklm'].map((p, pi) =>
+      `<div class="draft-content${pi===0?' visible':''}" data-tab="${p}"><button class="copy-btn" onclick="copyText(this)">Copy</button>${linkifyText(drafts[p]) || 'Draft not available.'}</div>`
+    ).join('');
+
+    const alignmentHTML = story.five_state_alignment ? `
+      <div class="drafts-section" style="margin-top:0.75rem;">
+        <div class="drafts-label">Alignment Analysis</div>
+        <div style="display:grid;gap:0.5rem;margin-top:0.5rem;">
+          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">MODEL TYPE</span>${story.model_type||''}</div>
+          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">FIVE-STATE ALIGNMENT</span>${story.five_state_alignment}</div>
+          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--amber);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">DIVERGES</span>${story.divergences||''}</div>
+          <div style="font-size:0.78rem;line-height:1.6;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--teal-light);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;">STRENGTHENS YOUR ARGUMENT</span>${story.strengthens||''}</div>
+          ${story.key_question?`<div style="font-size:0.78rem;line-height:1.6;font-style:italic;border-left:2px solid var(--teal);padding-left:0.75rem;color:var(--text-sub);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--teal);letter-spacing:0.1em;display:block;margin-bottom:0.2rem;font-style:normal;">KEY QUESTION</span>${story.key_question}</div>`:''}
+        </div>
+      </div>` : '';
+
+    const substackBtn = drafts.substack ? `<button class="action-btn substack-copy" onclick="copySubstack(${i})">⬡ Copy Substack Draft</button>` : '';
+    const visitBtn = story.url ? `<a class="action-btn" href="${story.url}" target="_blank" rel="noopener" style="text-decoration:none;">↗ Visit Study</a>` : '';
+
+    card.innerHTML = `
+      <div class="story-meta">
+        <span class="story-source">${story.source||'Research'}</span>
+        <span class="story-state-tag">${story.state_connection||'Consciousness'}</span>
+        <span class="story-relevance">Relevance ${story.relevance_score||'—'}/10</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--text-muted);">${story.date||''}</span>
+      </div>
+      <div class="story-title">${story.headline}${story.date ? `<span style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;font-weight:400;color:var(--text-muted);margin-left:0.75rem;vertical-align:middle;">${story.date}</span>` : ''}</div>
+      <div class="story-summary">${story.teaser}</div>
+      <div class="story-why">Core thesis: ${story.core_thesis||story.why_it_matters||''}</div>
+      ${alignmentHTML}
+      <div class="drafts-section" style="margin-top:0.75rem;">
+        <div class="drafts-label">Content Drafts</div>
+        <div class="drafts-tabs">${draftTabs}</div>
+        ${draftContents}
+      </div>
+      <div class="story-actions">${substackBtn}${visitBtn}<button class="action-btn" onclick="generateCard(${i})">↗ Open Study</button></div>`;
+    section.appendChild(card);
+  });
+  } catch(e) {
+    setStatus('Error restoring run: ' + e.message);
+    console.error('restoreRun error:', e);
+  }
+}
+
+// Init restore bar on load
+renderRestoreBar();
+
+// ── Copy Substack draft ──
+function copySubstack(i) {
+  const draft = draftDataCache[i] && draftDataCache[i].substack;
+  if (!draft) return;
+  navigator.clipboard.writeText(draft);
+  const btn = document.querySelectorAll('.action-btn.substack-copy')[i];
+  if (btn) { btn.textContent = '✓ Copied!'; setTimeout(() => btn.textContent = '⬡ Copy Substack Draft', 2000); }
+}
+
+// ── Copy individual trend note ──
+function copyTrendNote(ti) {
+  const el = document.getElementById('trend-note-' + ti);
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent || el.innerText || '');
+  const btns = document.querySelectorAll('[onclick="copyTrendNote(' + ti + ')"]');
+  btns.forEach(btn => {
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => { btn.textContent = '⬡ Copy Note'; }, 2000);
+  });
+}
+
+// ── Open study site directly (screenshot it for green screen) ──
+function generateCard(i) {
+  const story = storyDataCache[i];
+  if (!story || !story.url) { alert('No study URL available.'); return; }
+  window.open(story.url, '_blank');
+}
+
+// ── Build trending conversations → NotebookLM source doc ──
+async function buildTrendNotebookLM() {
+  if (!trendDataCache || !trendDataCache.length) {
+    alert('No trending data loaded. Run the pipeline or restore a saved run first.');
+    return;
+  }
+  const apiKey = document.getElementById('api-key').value.trim();
+  if (!apiKey) { alert('API key required. Add it in the settings bar.'); return; }
+
+  const btn = document.querySelector('[onclick="buildTrendNotebookLM()"]');
+  const origText = btn ? btn.textContent : '';
+  if (btn) { btn.textContent = '⬡ Building…'; btn.disabled = true; }
+
+  const apiHeaders = {
+    "Content-Type": "application/json",
+    "x-api-key": apiKey,
+    "anthropic-version": "2023-06-01",
+    "anthropic-dangerous-direct-browser-access": "true"
+  };
+
+  const trendPrompt = `You are preparing a source document for NotebookLM. It surveys current public conversations and adds a brief perspective from the Five-State Map to consciousness — a framework that describes how the stability of awareness shapes identity and experience.
+
+This is journalism and public commentary — NOT peer-reviewed research. Guardrails are non-negotiable.
+
+FIVE-STATE FRAMEWORK — use these definitions precisely. Do not invent meanings:
+The five states describe INCREASING stability of awareness relative to experience, in this exact order from least to most stable:
+1. Foundation — identity fully inside experience. Circumstances define reality. The person cannot observe the state they are in — they ARE the state.
+2. Source — awareness before interpretation. Identity begins to separate from experience. A felt sense of stillness independent of what is happening.
+3. Witness — awareness alongside experience. The person can observe their own states without being consumed by them. A stable background from which experience is watched.
+4. Heart — awareness stable even during contradiction. Opposing truths can coexist without collapse. Identity no longer needs resolution to stay coherent.
+5. Integrated — awareness stable even during full immersion and contraction. Identity does not reorganize inside experience even when experience is intense.
+Foundation is the starting point — the most reactive. Integrated is the most stable. Never use Foundation to mean "the ground of all being" or "the most fundamental level" — it means the opposite: identity that has not yet found stable ground.
+
+ATTRIBUTION RULES:
+- Attribute every claim: "According to [source]..." or "[Source] reports..." or "[Source] argues..."
+- Never present a claim as established fact
+- Never reproduce more than a sentence fragment from any article
+- Do not name individual journalists unless they are a named public figure being discussed
+
+PROPORTION: 80% journalism, 20% perspective. The journalism is the main event. The perspective is a brief addition — a door cracked open, not a lecture.
+
+BANNED WORDS: "quietly," "subtle," "deeper," "underneath." Do not use these words anywhere in the document.
+
+PERSPECTIVE RULES — critical:
+- Write the "One thing worth sitting with" section as the FRAMEWORK SPEAKING — not a person, not an "I," not an author. The lens observes directly.
+- No attribution at all. Not "I'd say," not "the author would note," not any name. Just what the framework sees.
+- Good examples: "What the Five-State map points to here is the Witness state — the capacity to notice you're in a state without being consumed by it." / "Through this lens, this describes Foundation — identity that cannot observe itself because it is fully inside what it is experiencing." / "This is consistent with what the framework calls Source — awareness that exists before the interpretation of experience begins."
+- 2-3 sentences max
+- If a Five-State name genuinely fits, name it precisely using the definitions above — never improvise a meaning
+- If the fit isn't clean, don't force it
+- Do NOT let the perspective become a correction of the journalism
+
+Structure as plain text (no markdown):
+
+ABOUT THE FIVE-STATE FRAMEWORK
+The Five-State Map describes five levels of awareness stability, in order from least to most stable: Foundation, Source, Witness, Heart, Integrated. Foundation is the starting point — identity fully inside experience, unable to observe itself. Integrated is the most stable — awareness that remains grounded even during intense experience. References to specific states in this document should be understood in this order.
+
+WHAT PEOPLE ARE TALKING ABOUT RIGHT NOW
+Date: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+
+[For each trending item:]
+
+CONVERSATION [N]: [Title naming the specific tension]
+
+What's actually being claimed:
+[2-3 sentences. Sharpest, most specific claim. Attributed. Counterintuitive where possible.]
+
+What this conversation is quietly revealing:
+[1-2 sentences. The assumption being bumped into. If there isn't one, say the conversation is still at the surface.]
+
+One thing worth sitting with:
+[2-3 sentences. First person. One observation or reframe. State name if it fits, don't explain it.]
+
+[Close with:]
+
+WHAT CONNECTS THESE CONVERSATIONS
+[2-3 sentences. The specific shared question across all of them — precise, not generic. The Five-State framework gets one passing mention at most, written as the lens observing — not attributed to anyone.]
+
+ONE QUESTION LEFT OPEN
+[1 sentence. Concrete and specific — grounded in what these conversations are actually wrestling with, not a philosophical abstraction. Something a person reading the news this week would recognize immediately.]
+
+Trending conversations:
+${JSON.stringify(trendDataCache.map(t => ({ title: t.title, source: t.source, snippet: t.snippet, url: t.url })))}
+
+Respond with ONLY the plain text document. No JSON. No markdown.`;
+
+  try {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: apiHeaders,
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 4000,
+        messages: [{ role: "user", content: trendPrompt }]
+      })
+    });
+    const d = await r.json();
+    if (d.error) throw new Error(d.error.message);
+    const doc = d.content.map(i => i.text || '').join('');
+
+    await navigator.clipboard.writeText(doc).catch(() => {
+      const w = window.open('', '_blank');
+      w.document.write('<pre style="font-family:monospace;white-space:pre-wrap;padding:2rem;max-width:900px;margin:auto;">' + doc.replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</pre>');
+      w.document.close();
+    });
+
+    if (btn) {
+      btn.textContent = '✓ Copied — paste into NotebookLM';
+      btn.style.background = 'var(--teal)';
+      btn.style.color = 'var(--bg)';
+      setTimeout(() => {
+        btn.textContent = origText;
+        btn.style.background = 'none';
+        btn.style.color = 'var(--teal)';
+        btn.disabled = false;
+      }, 3000);
+    }
+  } catch(e) {
+    alert('Error building trend brief: ' + e.message);
+    if (btn) { btn.textContent = origText; btn.disabled = false; }
+  }
+}
+
+// ── Compile all NotebookLM briefs into one paste-ready source doc ──
+function compileNotebookLM() {
+  if (!draftDataCache || !draftDataCache.length) {
+    alert('No drafts loaded. Run the pipeline or restore a saved run first.');
+    return;
+  }
+  const stories = storyDataCache || [];
+  const date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  const intro = `CONSCIOUSNESS RESEARCH BRIEFING
+Prepared for NotebookLM · ${date}
+Source: Consciousness Newsroom — AI-curated research for "The Last Human Skill: Consciousness in the Age of AI Abundance" by Sunny Lane
+sunnymlane.substack.com
+
+This document contains ${draftDataCache.length} research brief${draftDataCache.length !== 1 ? 's' : ''} analyzing recent peer-reviewed studies through the lens of the Five-State consciousness framework (Foundation, Source, Witness, Heart, Integrated). Each brief summarizes what the research found, how it aligns with or diverges from the framework, and why it matters in the context of AI and human identity.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+`;
+
+  const briefs = draftDataCache.map((d, i) => {
+    const brief = (d && d.notebooklm) ? d.notebooklm : '';
+    if (!brief) {
+      const s = stories[i] || {};
+      return `STUDY ${i + 1}: ${s.headline || 'Untitled'}\n[NotebookLM brief not available for this story — re-run the pipeline to generate it.]\n`;
+    }
+    return `RESEARCH BRIEF ${i + 1} OF ${draftDataCache.length}\n\n${brief}`;
+  }).join('\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n');
+
+  const footer = `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+END OF BRIEFING — ${draftDataCache.length} studies · ${date}
+Generated by Consciousness Newsroom · sunnymlane.substack.com`;
+
+  const compiled = intro + briefs + footer;
+
+  navigator.clipboard.writeText(compiled).then(() => {
+    // Flash feedback on the button
+    const btn = document.querySelector('[onclick="compileNotebookLM()"]');
+    if (btn) {
+      const orig = btn.textContent;
+      btn.textContent = '✓ Copied to clipboard — paste into NotebookLM!';
+      btn.style.background = 'var(--teal)';
+      btn.style.color = 'var(--bg)';
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.style.background = 'none';
+        btn.style.color = 'var(--teal)';
+      }, 3000);
+    }
+  }).catch(() => {
+    // Fallback: open in a new window so user can copy manually
+    const w = window.open('', '_blank');
+    w.document.write('<pre style="font-family:monospace;white-space:pre-wrap;padding:2rem;max-width:900px;margin:auto;">' + compiled.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</pre>');
+    w.document.close();
+  });
+}
+</script>
+</body>
+</html>
